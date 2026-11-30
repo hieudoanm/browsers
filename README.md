@@ -140,6 +140,12 @@ Servo initialises process-wide state that panics if a second browser is
 constructed, so the server builds one browser on first use and gives each tool
 call a fresh page within it. Details in the [architecture docs](https://hieudoanm.github.io/browsers/docs/project/architecture/) §MCP.
 
+`browserverless mcp serve --http 127.0.0.1:8080` also accepts `--http <addr>`
+(and `--token <token>`, or the `MCP_AUTH_TOKEN` environment variable) to serve
+the same MCP surface over streamable HTTP at `http://<addr>/mcp` — the
+transport used by ChatGPT connectors and remote Claude clients. When a token
+is configured, every request must carry `Authorization: Bearer <token>`.
+
 ## Test / check
 
 ```bash
@@ -171,12 +177,3 @@ binaries, plus the landing build/deploy to GitHub Pages).
 ## License
 
 GPL-3.0 (see `LICENSE`).
-
-
-### Streamable HTTP
-
-`browserverless mcp serve --http 127.0.0.1:8080` also accepts `--http <addr>` (and `--token <token>`, or the
-`MCP_AUTH_TOKEN` environment variable) to serve the same MCP surface over
-streamable HTTP at `http://<addr>/mcp` — the transport used by ChatGPT
-connectors and remote Claude clients. When a token is configured, every
-request must carry `Authorization: Bearer <token>`.
