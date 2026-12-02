@@ -1,5 +1,7 @@
 # Browserverless
 
+[![CI](https://github.com/hieudoanm/browsers/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/browsers/actions/workflows/ci.yaml)
+
 A lightweight browser runtime built on the **Servo** engine, with one Rust codebase and
 two execution modes:
 
