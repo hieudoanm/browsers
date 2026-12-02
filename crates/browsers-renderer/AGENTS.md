@@ -1,10 +1,17 @@
 # AGENTS.md — browsers-renderer
 
-## Overview
+Experimental renderer crate of the pure-Rust browser engine prototype (originally
+specified in task docs 002–018, since removed). It is **not** a Cargo
+workspace member and is not compiled by `cargo build --workspace`.
 
-Experimental renderer crate of the pure-Rust browser engine prototype
-(originally specified in task docs 002–018, since removed). It is **not** a Cargo workspace member and is not
-compiled by `cargo build --workspace`.
+## Layout
+
+- `src/` — prototype engine sources.
+- `Cargo.toml` / `README.md` — crate manifest and notes.
+
+## Commands
+
+None — not a workspace member; see the root `AGENTS.md` for workspace builds.
 
 ## Conventions
 
@@ -15,3 +22,7 @@ compiled by `cargo build --workspace`.
   pointed at `../browsers-<name>`.
 - Do not add Servo or winit dependencies here — the prototype engine is
   deliberately independent of the Servo embedder in `browsers-core`.
+
+## Validation
+
+None until the crate is wired into the workspace.

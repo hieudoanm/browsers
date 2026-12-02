@@ -1,12 +1,10 @@
 # AGENTS.md — browsers-cli
 
-## Overview
-
 Binary crate producing the `browserverless` executable, plus the `serve` and
 `mcp` library modules so the HTTP and MCP servers are testable without going
 through `main`.
 
-## Structure
+## Layout
 
 - `src/main.rs` — clap `Cli`/`Commands`/`McpCommand` + dispatch. Keep the
   entrypoint thin: parse flags, build `HeadlessConfig`, call into
@@ -21,7 +19,7 @@ through `main`.
 - `tests/` — `serve_api.rs`, `mcp.rs`, `mcp_render.rs`; `tests/fixtures/` —
   HTML pages for manual runs (`make screenshot`, `make gui`).
 
-## Build
+## Commands
 
 ```bash
 cargo build -p browsers-cli   # binary: target/release/browserverless
@@ -41,5 +39,9 @@ cargo test -p browsers-cli
   re-init).
 - HTTP API: only `http`/`https` URLs, JSON error bodies, metadata headers on
   200s. New endpoints must preserve the `x-browserverless-*` header contract.
-- Tests that need a real browser are consolidated into single integration
-  tests per file (Servo is process-global).
+
+## Validation
+
+- `cargo test -p browsers-cli`. Tests that need a real browser are
+  consolidated into single integration tests per file (Servo is
+  process-global).
