@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'browserverless-theme';
-export const LIGHT_THEME = 'browserverless';
+export const LIGHT_THEME = 'browserverless-light';
 export const DARK_THEME = 'browserverless-dark';
 
 const toggleTheme = () => {

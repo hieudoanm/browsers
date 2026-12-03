@@ -6,7 +6,7 @@ import Navbar from '@/components/molecules/Navbar';
 import { getDocPages } from '@/lib/docs';
 import './globals.css';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('browserverless-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'browserverless-dark':'browserverless';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('browserverless-theme');if(!t){t='browserverless-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -98,7 +98,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
   return (
     <html
       lang="en"
-      data-theme="browserverless"
+      data-theme="browserverless-dark"
       suppressHydrationWarning
       className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
       <body className="bg-base-100 text-base-content m-0 leading-relaxed">
