@@ -27,7 +27,7 @@ v4 + DaisyUI 5, deployed to GitHub Pages at
 - `src/lib/sections.ts` — `DOC_SECTIONS` sidebar groups and `sectionLabel`.
 - `src/lib/site.ts` — repository/site URLs and constants.
 - `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI
-  `browserverless` light theme.
+  `browserverless-light`/`browserverless-dark` themes (dark default).
 - `docs/` — documentation source, organized as `<group>/<chapter>.md`. Groups:
   `guide/` (getting-started, cli), `api/` (http-api, mcp), `deployment/`
   (docker, aws, azure, gcp, terraform, heroku, render), `project/`
@@ -59,8 +59,8 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/browsers` in production builds; `next/link` and
   metadata get it automatically, raw `<img src>` paths must include it (see the
   `LOGO` constant in `layout.tsx`).
-- Theme is light-only via `data-theme="browserverless"` on `<html>`; accent
-  colours differ per repo but every theme is light.
+- Themes are `browserverless-light`/`browserverless-dark` (dark default) via
+  `data-theme` on `<html>`; accent colours differ per repo.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
 - Design follows the "AI unslop" rules: no filler badges, monospace only for
   code/commands, real CLI output in demos.
