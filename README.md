@@ -163,7 +163,7 @@ binaries, plus the landing build/deploy to GitHub Pages).
 
 - `CONTRIBUTING.md` — build/run/test, conventions, troubleshooting, Servo upgrade steps.
 - `AGENTS.md` — the project spec (mission, phase plan, conventions).
-- `packages/landing/md/docs/` — published docs site (deployed to GitHub Pages at
+- `packages/landing/docs/` — published docs site (deployed to GitHub Pages at
   `https://hieudoanm.github.io/browsers/docs/`): overview, getting started, CLI
   reference, HTTP API, MCP, architecture (incl. Servo integration notes),
   packaging/releases, and roadmap.
