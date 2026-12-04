@@ -62,7 +62,7 @@ cargo build -p browsers-cli   # binary: target/release/browserverless
 | `docs/modes.md`          | Headed/headless/server architecture, isolation, concurrency   |
 | `docs/features.md`       | Navigation, waiting, screenshots, JS, security, URL policy    |
 | `docs/testing.md`        | Testing strategy, golden tests, fixtures, server tests        |
-| `docs/operations.md`     | Errors, logging, performance, resource limits, CLI, API docs  |
+| `docs/12-operations.md`  | Errors, logging, performance, resource limits, CLI, API docs  |
 | `docs/development.md`    | Servo versioning, agent workflow, task system                 |
 | `docs/phases.md`         | Development phases, MVP acceptance, definition of done, git   |
 | `docs/platform.md`       | Platform strategy, accessibility, media, licensing, deps      |
