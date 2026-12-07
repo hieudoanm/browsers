@@ -24,7 +24,7 @@ euclid = "=0.22.14"
 libc = "=0.2.191"
 tiny_http = { workspace = true }
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde_json = "=1.0.156"
 base64 = "=0.23.1"
 
 [dev-dependencies]
