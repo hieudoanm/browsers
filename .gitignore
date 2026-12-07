@@ -14,3 +14,6 @@ out/
 .env*.local
 .tracers-cache/
 .tracers/cache/
+
+# tracers
+.tracers/cache/
