@@ -45,6 +45,10 @@ const CLI: DownloadCell[] = [
         label: 'x86_64',
         href: `${RELEASES}/cli-browsers-x86_64-unknown-linux-gnu`,
       },
+      {
+        label: 'ARM64',
+        href: `${RELEASES}/cli-browsers-aarch64-unknown-linux-gnu`,
+      },
     ],
   },
 ];

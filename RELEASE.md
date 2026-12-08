@@ -6,10 +6,12 @@ execution modes — headed desktop browser and headless rendering
 
 ### Download
 
-| Platform | Asset |
-| --- | --- | 
-| Linux x86_64 | `browserverless-x86_64-unknown-linux-gnu` |
-| macOS Apple Silicon | `browserverless-aarch64-apple-darwin` |
+| Platform            | Asset                                    |
+| ------------------- | ---------------------------------------- |
+| Linux x86_64        | `cli-browsers-x86_64-unknown-linux-gnu`  |
+| Linux ARM64         | `cli-browsers-aarch64-unknown-linux-gnu` |
+| macOS Apple Silicon | `cli-browsers-aarch64-apple-darwin`      |
+| macOS Intel         | `cli-browsers-x86_64-apple-darwin`       |
 
 ### Quick start
 
