@@ -168,12 +168,19 @@ impl Page {
         if !self.handle.is_loaded() {
             return Ok(false);
         }
-        let state = self.evaluate_string(
+        // A busy renderer can stall one evaluate past its own deadline; that
+        // is not a load timeout, so report "not settled" and keep polling
+        // until wait_for_load's deadline instead of failing the scrape.
+        let state = match self.evaluate_string(
             "document.readyState + '|' + \
              (performance.getEntriesByType ? \
                performance.getEntriesByType('navigation').length : 0)",
             Duration::from_secs(2),
-        )?;
+        ) {
+            Ok(state) => state,
+            Err(BrowserError::Timeout(_)) => return Ok(false),
+            Err(e) => return Err(e),
+        };
         let mut parts = state.split('|');
         let ready = parts.next() == Some("complete");
         let navigated = parts
