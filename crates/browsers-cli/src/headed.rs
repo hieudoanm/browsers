@@ -4,8 +4,8 @@ use std::rc::Rc;
 
 use euclid::Scale;
 use servo::{
-    DevicePoint, InputEvent, RenderingContext, Servo, ServoBuilder, WebView, WebViewBuilder,
-    WheelDelta, WheelEvent, WheelMode, WindowRenderingContext,
+    DevicePoint, InputEvent, Modifiers, RenderingContext, Servo, ServoBuilder, WebView,
+    WebViewBuilder, WheelDelta, WheelEvent, WheelMode, WindowRenderingContext,
 };
 use tracing::warn;
 use url::Url;
@@ -144,6 +144,7 @@ impl ApplicationHandler<WakerEvent> for App {
                                 mode,
                             },
                             DevicePoint::default().into(),
+                            Modifiers::empty(),
                         )));
                     }
                 }
