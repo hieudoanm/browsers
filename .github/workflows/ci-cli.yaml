@@ -1,0 +1,134 @@
+name: CI / CLI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cli-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli-quality:
+    name: CLI - Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            cmake \
+            libfontconfig1-dev \
+            libfreetype6-dev \
+            libharfbuzz-dev \
+            libglib2.0-dev \
+            libdbus-1-dev \
+            libpango1.0-dev \
+            libcairo2-dev \
+            libgtk-3-dev \
+            libx11-dev \
+            libxcb-shape0-dev \
+            libxcb-xfixes0-dev \
+            libwayland-dev \
+            libwayland-bin \
+            libegl-dev \
+            libgl-dev \
+            zlib1g-dev
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Run lint
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run tests
+        run: cargo test --verbose
+
+  cli-build:
+    name: CLI - Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # Release binaries are only needed for the master-branch release job;
+    # PRs are covered by the `cli-quality` job.
+    if: github.event_name != 'pull_request'
+    needs: cli-quality
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - macos-26-intel
+          - ubuntu-latest
+          - ubuntu-26.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install system dependencies
+        if: startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            cmake \
+            libfontconfig1-dev \
+            libfreetype6-dev \
+            libharfbuzz-dev \
+            libglib2.0-dev \
+            libdbus-1-dev \
+            libpango1.0-dev \
+            libcairo2-dev \
+            libgtk-3-dev \
+            libx11-dev \
+            libxcb-shape0-dev \
+            libxcb-xfixes0-dev \
+            libwayland-dev \
+            libwayland-bin \
+            libegl-dev \
+            libgl-dev \
+            zlib1g-dev
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Build release binary
+        run: cargo build --release -p browsers-cli
+
+      - name: Rename binary for release
+        shell: bash
+        run: |
+          case "${{ matrix.os }}" in
+            ubuntu-latest) mv target/release/browserverless cli-browsers-x86_64-unknown-linux-gnu ;;
+            ubuntu-26.04-arm) mv target/release/browserverless cli-browsers-aarch64-unknown-linux-gnu ;;
+            macos-latest) mv target/release/browserverless cli-browsers-aarch64-apple-darwin ;;
+            macos-26-intel) mv target/release/browserverless cli-browsers-x86_64-apple-darwin ;;
+          esac
+
+      - name: Upload CLI binary
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cli-browsers-${{ matrix.os }}
+          path: cli-browsers-*
+          if-no-files-found: error
+          retention-days: 7
