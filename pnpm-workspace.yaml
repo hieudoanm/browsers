@@ -8,6 +8,9 @@ allowBuilds:
   unrs-resolver: false
 
 overrides:
+  '@eslint/config-array>minimatch': 11.0.20
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.20
+  eslint>minimatch: 11.0.20
   # @tailwindcss/typography pins postcss-selector-parser@6.0.10 exactly;
   # force the security-patched 6.1.x line.
   postcss-selector-parser: 7.2.1
