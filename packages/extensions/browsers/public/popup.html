@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browserverless Companion</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main class="panel">
+      <header>
+        <h1>Browserverless</h1>
+        <p id="health" class="status">Checking local server…</p>
+      </header>
+
+      <label>
+        Server
+        <input id="server-url" type="url" spellcheck="false" />
+      </label>
+
+      <section class="page" aria-label="Active page">
+        <span>Active page</span>
+        <strong id="page-url">Unavailable</strong>
+      </section>
+
+      <div class="actions">
+        <button id="scrape" type="button">Scrape HTML</button>
+        <button id="screenshot" type="button">Screenshot PNG</button>
+      </div>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+.build/
+coverage/
+dist/
+download/
+node_modules/

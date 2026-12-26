@@ -1,0 +1,47 @@
+{
+  "manifest_version": 2,
+  "name": "Browserverless Companion",
+  "version": "0.0.1",
+  "description": "Send the active page to a local Browserverless server for HTML scraping and PNG screenshots.",
+  "author": "Hieu Doan",
+  "homepage_url": "https://github.com/hieudoanm/browsers",
+  "icons": {
+    "16": "icons/16x16.png",
+    "32": "icons/32x32.png",
+    "48": "icons/48x48.png",
+    "96": "icons/96x96.png",
+    "128": "icons/128x128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Browserverless Companion",
+    "default_icon": {
+      "16": "icons/16x16.png",
+      "32": "icons/32x32.png",
+      "48": "icons/48x48.png",
+      "128": "icons/128x128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "browserverless-companion@hieudoanm.github.io",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

@@ -34,7 +34,8 @@ pure-Rust engine prototype — intentionally **not** workspace members; see
 the [roadmap docs](https://hieudoanm.github.io/browsers/docs/project/roadmap/).
 
 `packages/landing` is the Next.js static site (marketing page + docs) deployed
-to GitHub Pages; `assets/` holds the canonical branding SVGs.
+to GitHub Pages; `packages/extensions/browsers` is the companion browser-extension
+scaffold; `assets/` holds the canonical branding SVGs.
 
 ## Build
 
