@@ -12,6 +12,12 @@ two execution modes:
 The project intentionally does **not** roll its own HTML/CSS/JS engine and never embedded
 Chromium/WebKit/Gecko. Servo owns the web platform; this repo is a thin embedder shell.
 
+## Screenshots
+
+|                                                      |                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| ![Landing](packages/landing/screenshots/00-home.png) | ![Downloads](packages/landing/screenshots/01-downloads.png) |
+
 ## Workspace
 
 | Crate                      | Responsibility                                                        |
