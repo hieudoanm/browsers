@@ -13,7 +13,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-cli-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-cli-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -47,13 +49,10 @@ jobs:
             libgl-dev \
             zlib1g-dev
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          components: rustfmt, clippy
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
+          install: 'rust'
 
       - name: Run lint
         run: |
@@ -106,11 +105,10 @@ jobs:
             libgl-dev \
             zlib1g-dev
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'rust'
 
       - name: Build release binary
         run: cargo build --release -p browsers-cli
