@@ -1,3 +1,4 @@
+import '../shared/extension.css';
 import {
   HEALTH_ACTION,
   RENDER_ACTION,

@@ -7,7 +7,7 @@ import {
   endpoint,
   isRenderablePageUrl,
   normalizeServerUrl,
-} from './server';
+} from '../server';
 
 describe('normalizeServerUrl', () => {
   it('uses the local default for empty input', () => {

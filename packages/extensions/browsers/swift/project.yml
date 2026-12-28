@@ -1,0 +1,54 @@
+name: BrowserverlessCompanion
+options:
+  bundleIdPrefix: com.hieudoan
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: '13.0'
+  xcodeVersion: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MACOSX_DEPLOYMENT_TARGET: '13.0'
+targets:
+  BrowserverlessCompanion:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        type: syncedFolder
+    dependencies:
+      - target: BrowserverlessCompanionExtension
+        embed: true
+        link: false
+        copy:
+          destination: plugins
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.browserverless-companion
+        PRODUCT_NAME: Browserverless Companion
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+  BrowserverlessCompanionExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Handler
+        type: syncedFolder
+      - path: Resources
+        type: syncedFolder
+        excludes:
+          - '.gitkeep'
+        explicitFolders:
+          - assets
+          - icons
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.browserverless-companion.extension
+        PRODUCT_NAME: Browserverless Companion Extension
+        INFOPLIST_FILE: Extension/Info.plist
+schemes:
+  BrowserverlessCompanion:
+    build:
+      targets:
+        BrowserverlessCompanion: all
+        BrowserverlessCompanionExtension: all

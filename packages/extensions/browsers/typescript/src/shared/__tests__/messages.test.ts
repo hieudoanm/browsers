@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HEALTH_ACTION, RENDER_ACTION, isExtensionRequest } from './messages';
+import { HEALTH_ACTION, RENDER_ACTION, isExtensionRequest } from '../messages';
 
 describe('isExtensionRequest', () => {
   it('accepts a health request', () => {

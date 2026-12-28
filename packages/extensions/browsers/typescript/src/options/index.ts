@@ -1,3 +1,4 @@
+import '../shared/extension.css';
 import { loadServerUrl, saveServerUrl } from '../shared/settings';
 import { normalizeServerUrl } from '../shared/server';
 
