@@ -184,7 +184,7 @@ settings:
 overrides:
   '@eslint/config-array>minimatch': 11.0.28
   '@typescript-eslint/typescript-estree>minimatch': 11.0.28
-  eslint>minimatch: 11.0.28
+  eslint>minimatch: 11.0.30
   postcss-selector-parser: 7.2.1
 
 importers:
@@ -6047,7 +6047,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.28
+      minimatch: 11.0.30
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -6088,7 +6088,7 @@ snapshots:
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
       lodash.merge: 4.6.2
-      minimatch: 11.0.28
+      minimatch: 11.0.30
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
