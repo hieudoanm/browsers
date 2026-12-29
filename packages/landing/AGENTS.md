@@ -2,8 +2,8 @@
 
 Next.js 16 (App Router) static-export landing page + docs site, Tailwind CSS
 v4 + DaisyUI 5, deployed to GitHub Pages at
-`https://hieudoanm.github.io/browsers/` (project site — `basePath: "/browsers"`,
-`assetPrefix` likewise in production).
+`https://hieudoanm.github.io/browserverless/` (project site —
+`basePath: "/browserverless"`, `assetPrefix` likewise in production).
 
 ## Layout
 
@@ -11,8 +11,8 @@ v4 + DaisyUI 5, deployed to GitHub Pages at
   content passed as props; the Docs dropdown is fed by `getDocPages()`).
 - `src/app/page.tsx` — marketing page content passed to the shared components.
 - `src/app/docs/[[...slug]]/page.tsx` — docs catch-all; renders every Markdown
-  file under `docs/` as a static page at `/browsers/docs/<path>/` with search,
-  sectioned sidebar, "On this page" TOC, and prev/next navigation.
+  file under `docs/` as a static page at `/browserverless/docs/<path>/` with
+  search, sectioned sidebar, "On this page" TOC, and prev/next navigation.
 - `src/app/api/search-index/route.ts` — `force-static` GET emitting the docs
   search index as JSON for `DocsSearch`.
 - `src/components/molecules/` — shared components (`Navbar`, `Hero`, `Features`,
@@ -21,9 +21,9 @@ v4 + DaisyUI 5, deployed to GitHub Pages at
   fork them; pass content via props instead.
 - `src/lib/docs.ts` — Markdown → HTML pipeline (`marked`), front matter
   (`title`, `order`), relative/`.md` and absolute `/docs/…` link rewriting to
-  `/browsers/docs/*`, GitHub-style heading ids, TOC and plain-text extraction
-  for search. `getDocPages` is the only accessor — keep markdown parsing out of
-  components.
+  `/browserverless/docs/*`, GitHub-style heading ids, TOC and plain-text
+  extraction for search. `getDocPages` is the only accessor — keep markdown
+  parsing out of components.
 - `src/lib/sections.ts` — `DOC_SECTIONS` sidebar groups and `sectionLabel`.
 - `src/lib/site.ts` — repository/site URLs and constants.
 - `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI
@@ -36,7 +36,7 @@ v4 + DaisyUI 5, deployed to GitHub Pages at
   relative `.md` paths or absolute `/docs/<group>/<chapter>/` paths — both are
   rewritten by `lib/docs.ts`.
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.svg`, `og.png`, `robots.txt`,
-  `sitemap.xml`, `humans.txt`, served under `/browsers/` in production.
+  `sitemap.xml`, `humans.txt`, served under `/browserverless/` in production.
   Canonical sources live in `assets/branding/svg/` — regenerate PNGs with
   `assets/svg-to-png.sh` and `public/` assets with `assets/landing-assets.sh`;
   do not hand-edit the PNGs.
@@ -56,9 +56,9 @@ pnpm run typecheck
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; the only route handler is the `force-static`
   `api/search-index` GET that emits JSON at build time.
-- `basePath`/`assetPrefix` are `/browsers` in production builds; `next/link` and
-  metadata get it automatically, raw `<img src>` paths must include it (see the
-  `LOGO` constant in `layout.tsx`).
+- `basePath`/`assetPrefix` are `/browserverless` in production builds;
+  `next/link` and metadata get it automatically, raw `<img src>` paths must
+  include it (see the `LOGO` constant in `layout.tsx`).
 - Themes are `browserverless-light`/`browserverless-dark` (dark default) via
   `data-theme` on `<html>`; accent colours differ per repo.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.

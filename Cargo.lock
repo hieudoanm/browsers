@@ -572,12 +572,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "browsers-cli"
+name = "browserverless-cli"
 version = "0.0.1"
 dependencies = [
  "base64 0.23.1",
- "browsers-core",
- "browsers-headless",
+ "browserverless-core",
+ "browserverless-headless",
  "clap",
  "dpi",
  "euclid",
@@ -595,7 +595,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "browsers-core"
+name = "browserverless-core"
 version = "0.0.1"
 dependencies = [
  "dpi",
@@ -608,10 +608,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "browsers-headless"
+name = "browserverless-headless"
 version = "0.0.1"
 dependencies = [
- "browsers-core",
+ "browserverless-core",
  "image",
  "libc",
  "log",

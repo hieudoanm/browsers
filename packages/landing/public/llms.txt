@@ -2,33 +2,33 @@
 
 > A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.
 
-- Repository: https://github.com/hieudoanm/browsers
-- Site: https://hieudoanm.github.io/browsers/
+- Repository: https://github.com/hieudoanm/browserverless
+- Site: https://hieudoanm.github.io/browserverless/
 
 ## Documentation
 
 ### api
 
-- [HTTP API](https://hieudoanm.github.io/browsers/docs/api/http-api/)
-- [MCP server](https://hieudoanm.github.io/browsers/docs/api/mcp/)
+- [HTTP API](https://hieudoanm.github.io/browserverless/docs/api/http-api/)
+- [MCP server](https://hieudoanm.github.io/browserverless/docs/api/mcp/)
 ### deployment
 
-- [AWS](https://hieudoanm.github.io/browsers/docs/deployment/aws/)
-- [Azure](https://hieudoanm.github.io/browsers/docs/deployment/azure/)
-- [Docker](https://hieudoanm.github.io/browsers/docs/deployment/docker/)
-- [GCP](https://hieudoanm.github.io/browsers/docs/deployment/gcp/)
-- [Heroku](https://hieudoanm.github.io/browsers/docs/deployment/heroku/)
-- [Render](https://hieudoanm.github.io/browsers/docs/deployment/render/)
-- [Terraform](https://hieudoanm.github.io/browsers/docs/deployment/terraform/)
+- [AWS](https://hieudoanm.github.io/browserverless/docs/deployment/aws/)
+- [Azure](https://hieudoanm.github.io/browserverless/docs/deployment/azure/)
+- [Docker](https://hieudoanm.github.io/browserverless/docs/deployment/docker/)
+- [GCP](https://hieudoanm.github.io/browserverless/docs/deployment/gcp/)
+- [Heroku](https://hieudoanm.github.io/browserverless/docs/deployment/heroku/)
+- [Render](https://hieudoanm.github.io/browserverless/docs/deployment/render/)
+- [Terraform](https://hieudoanm.github.io/browserverless/docs/deployment/terraform/)
 ### guide
 
-- [CLI reference](https://hieudoanm.github.io/browsers/docs/guide/cli/)
-- [Getting started](https://hieudoanm.github.io/browsers/docs/guide/getting-started/)
+- [CLI reference](https://hieudoanm.github.io/browserverless/docs/guide/cli/)
+- [Getting started](https://hieudoanm.github.io/browserverless/docs/guide/getting-started/)
 ### overview
 
-- [Browserverless documentation](https://hieudoanm.github.io/browsers/docs/)
+- [Browserverless documentation](https://hieudoanm.github.io/browserverless/docs/)
 ### project
 
-- [Architecture](https://hieudoanm.github.io/browsers/docs/project/architecture/)
-- [Packaging & releases](https://hieudoanm.github.io/browsers/docs/project/packaging/)
-- [Roadmap](https://hieudoanm.github.io/browsers/docs/project/roadmap/)
+- [Architecture](https://hieudoanm.github.io/browserverless/docs/project/architecture/)
+- [Packaging & releases](https://hieudoanm.github.io/browserverless/docs/project/packaging/)
+- [Roadmap](https://hieudoanm.github.io/browserverless/docs/project/roadmap/)

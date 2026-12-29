@@ -2,12 +2,10 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Browserverless",
-    "description": "Lightweight Servo-powered headless browser server",
+    "description": "Servo-powered headless browser server for serverless workloads",
     "version": "0.0.0"
   },
-  "servers": [
-    { "url": "/", "description": "Local server" }
-  ],
+  "servers": [{ "url": "/", "description": "Local server" }],
   "paths": {
     "/api/v1/health": {
       "get": {

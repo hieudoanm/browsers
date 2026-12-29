@@ -23,7 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN groupadd -r browserverless && useradd -r -g browserverless browserverless
 
 RUN wget -q -O /usr/local/bin/browserverless \
-    "https://github.com/hieudoanm/browsers/releases/download/latest/browserverless-x86_64-unknown-linux-gnu" \
+    "https://github.com/hieudoanm/browserverless/releases/download/latest/cli-browserverless-x86_64-unknown-linux-gnu" \
     && chmod +x /usr/local/bin/browserverless
 
 USER browserverless

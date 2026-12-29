@@ -1,6 +1,8 @@
 ---
 title: Packaging & releases
-description: How browserverless is built, containerized, and published — binaries, Docker images, and the CI pipeline.
+description:
+  How browserverless is built, containerized, and published — binaries, Docker
+  images, and the CI pipeline.
 order: 8
 ---
 
@@ -21,28 +23,28 @@ cargo build --release
 Browserverless is **dynamically linked** against Servo's graphics stack
 (surfman/GL, fontconfig/harfbuzz, GTK/X11/Wayland bits). There is no static
 build; system dependencies must be present at runtime — see
-[Getting started](/docs/guide/getting-started/) for the package list, and the `Dockerfile`
-for the exact runtime set used in a container.
+[Getting started](/docs/guide/getting-started/) for the package list, and the
+`Dockerfile` for the exact runtime set used in a container.
 
 ## Downloads
 
 CI publishes prebuilt binaries to the rolling
-[`latest` release](https://github.com/hieudoanm/browsers/releases):
+[`latest` release](https://github.com/hieudoanm/browserverless/releases):
 
 ```txt
-browserverless-x86_64-unknown-linux-gnu
-browserverless-aarch64-apple-darwin
+cli-browserverless-x86_64-unknown-linux-gnu
+cli-browserverless-aarch64-apple-darwin
 ```
 
 ```bash
-chmod +x browserverless-x86_64-unknown-linux-gnu
-./browserverless-x86_64-unknown-linux-gnu serve --bind 127.0.0.1:8080
+chmod +x cli-browserverless-x86_64-unknown-linux-gnu
+./cli-browserverless-x86_64-unknown-linux-gnu serve --bind 127.0.0.1:8080
 ```
 
 Or via the CLI:
 
 ```bash
-gh release download latest --repo hieudoanm/browsers --pattern "browserverless-*"
+gh release download latest --repo hieudoanm/browserverless --pattern "cli-browserverless-*"
 ```
 
 ## Container
@@ -71,13 +73,13 @@ HEALTHCHECK CMD wget --no-verbose --tries=1 --spider http://localhost:${PORT}/ap
 
 ```bash
 # Root Dockerfile (port 8080)
-docker build -t browserverless-server .
-docker run -p 8080:8080 browserverless-server
+docker build -t browserverless .
+docker run -p 8080:8080 browserverless
 
 # docker/Dockerfile (port 10000)
 cd docker
-docker build -t browserverless-server .
-docker run -p 10000:10000 browserverless-server
+docker build -t browserverless .
+docker run -p 10000:10000 browserverless
 ```
 
 Both serve `GET /api/v1/health` (also used as the image `HEALTHCHECK`).
@@ -86,23 +88,25 @@ Both serve `GET /api/v1/health` (also used as the image `HEALTHCHECK`).
 
 `.github/workflows/ci.yaml` runs the Rust gates plus a release pipeline:
 
-| Job         | What it does                                                                                                          |
-| ----------- | --------------------------------------------------------------------------------------------------------------------- |
-| `cli-check` | `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test` on ubuntu.                 |
-| `cli-build` | `cargo build --release -p browsers-cli` on ubuntu + macOS (non-PR only); uploads `browserverless-<triple>` artifacts. |
-| `release`   | On `master`: downloads both artifacts and (re)creates the rolling GitHub Release `latest`.                            |
-| `landing-*` | Typecheck/lint/build the Next.js static export and deploy `packages/landing/out` to GitHub Pages.                     |
+| Job         | What it does                                                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `cli-check` | `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test` on ubuntu.                           |
+| `cli-build` | `cargo build --release -p browserverless-cli` on ubuntu + macOS (non-PR only); uploads `cli-browserverless-<triple>` artifacts. |
+| `release`   | On `master`: downloads both artifacts and (re)creates the rolling GitHub Release `latest`.                                      |
+| `landing-*` | Typecheck/lint/build the Next.js static export and deploy `packages/landing/out` to GitHub Pages.                               |
 
-The release job force-deletes and recreates the release/tag on every run, so
-the download URLs above always point at the newest build.
+The release job force-deletes and recreates the release/tag on every run, so the
+download URLs above always point at the newest build.
 
 ## Release checklist
 
 1. `cargo fmt --all --check` clean
 2. `cargo clippy --workspace --all-targets -- -D warnings` clean
-3. `cargo test --workspace` green (includes the headless rendering + serve API tests)
-4. `cargo build --release` succeeds and `./target/release/browserverless serve --help` runs
-5. `docker build -t browserverless-server .` succeeds and the image answers
+3. `cargo test --workspace` green (includes the headless rendering + serve API
+   tests)
+4. `cargo build --release` succeeds and
+   `./target/release/browserverless serve --help` runs
+5. `docker build -t browserverless .` succeeds and the image answers
    `GET /api/v1/health` with `{"status":"ok"}`
 
 ## License

@@ -4,7 +4,7 @@ import Downloads, { metadata } from '../page';
 
 const html = renderToStaticMarkup(<Downloads />);
 const RELEASES =
-  'https://github.com/hieudoanm/browsers/releases/latest/download';
+  'https://github.com/hieudoanm/browserverless/releases/latest/download';
 
 describe('downloads page', () => {
   it('exports downloads metadata', () => {
@@ -14,7 +14,7 @@ describe('downloads page', () => {
 
   it('renders the intro with a link to the latest release', () => {
     expect(html).toContain(
-      'https://github.com/hieudoanm/browsers/releases/latest'
+      'https://github.com/hieudoanm/browserverless/releases/latest'
     );
     expect(html).toContain('latest release');
   });
@@ -31,8 +31,14 @@ describe('downloads page', () => {
   });
 
   it('links every release asset', () => {
-    expect(html).toContain(`${RELEASES}/cli-browsers-aarch64-apple-darwin`);
-    expect(html).toContain(`${RELEASES}/cli-browsers-x86_64-apple-darwin`);
-    expect(html).toContain(`${RELEASES}/cli-browsers-x86_64-unknown-linux-gnu`);
+    expect(html).toContain(
+      `${RELEASES}/cli-browserverless-aarch64-apple-darwin`
+    );
+    expect(html).toContain(
+      `${RELEASES}/cli-browserverless-x86_64-apple-darwin`
+    );
+    expect(html).toContain(
+      `${RELEASES}/cli-browserverless-x86_64-unknown-linux-gnu`
+    );
   });
 });

@@ -1,0 +1,12 @@
+[package]
+name = "browserverless-gui"
+version = "0.0.1"
+edition = "2021"
+
+[dependencies]
+browserverless-browser = { path = "../browserverless-browser" }
+winit = { workspace = true }
+softbuffer = "=0.4.8"
+image = { workspace = true }
+
+[dev-dependencies]

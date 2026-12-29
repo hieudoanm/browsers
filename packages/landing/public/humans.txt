@@ -1,5 +1,5 @@
 /* TEAM */
-Site: https://hieudoanm.github.io/browsers/
+Site: https://hieudoanm.github.io/browserverless/
 Author: Hieu Doan
 Location: Vietnam
 
@@ -11,4 +11,4 @@ Software: Next.js 16
 
 /* COMPONENTS */
 browserverless — Servo-powered browser runtime
-https://github.com/hieudoanm/browsers
+https://github.com/hieudoanm/browserverless

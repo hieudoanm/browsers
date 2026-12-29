@@ -125,22 +125,22 @@ jobs:
           install: 'rust'
 
       - name: Build release binary
-        run: cargo build --release -p browsers-cli
+        run: cargo build --release -p browserverless-cli
 
       - name: Rename binary for release
         shell: bash
         run: |
           case "${{ matrix.os }}" in
-            ubuntu-latest) mv target/release/browserverless cli-browsers-x86_64-unknown-linux-gnu ;;
-            ubuntu-26.04-arm) mv target/release/browserverless cli-browsers-aarch64-unknown-linux-gnu ;;
-            macos-latest) mv target/release/browserverless cli-browsers-aarch64-apple-darwin ;;
-            macos-26-intel) mv target/release/browserverless cli-browsers-x86_64-apple-darwin ;;
+            ubuntu-latest) mv target/release/browserverless cli-browserverless-x86_64-unknown-linux-gnu ;;
+            ubuntu-26.04-arm) mv target/release/browserverless cli-browserverless-aarch64-unknown-linux-gnu ;;
+            macos-latest) mv target/release/browserverless cli-browserverless-aarch64-apple-darwin ;;
+            macos-26-intel) mv target/release/browserverless cli-browserverless-x86_64-apple-darwin ;;
           esac
 
       - name: Upload CLI binary
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: cli-browsers-${{ matrix.os }}
-          path: cli-browsers-*
+          name: cli-browserverless-${{ matrix.os }}
+          path: cli-browserverless-*
           if-no-files-found: error
           retention-days: 7

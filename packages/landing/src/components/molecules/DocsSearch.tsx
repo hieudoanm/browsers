@@ -28,7 +28,7 @@ interface Result {
 // next/link-style basePath is not applied to fetch — mirror next.config.ts.
 const INDEX_URL =
   process.env.NODE_ENV === 'production'
-    ? '/browsers/api/search-index'
+    ? '/browserverless/api/search-index'
     : '/api/search-index';
 
 const MAX_RESULTS = 8;

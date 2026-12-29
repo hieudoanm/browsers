@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/browsers';
+const GITHUB = 'https://github.com/hieudoanm/browserverless';
 
 const FEATURES: Feature[] = [
   {
@@ -118,10 +118,10 @@ const STEPS = [
 
 const INSTALL_LINES = [
   '$ gh release download latest \\',
-  '    --repo hieudoanm/browsers \\',
-  '    --pattern "browserverless-*"',
-  '$ chmod +x browserverless-x86_64-unknown-linux-gnu',
-  '$ ./browserverless-x86_64-unknown-linux-gnu screenshot https://example.com -o page.png',
+  '    --repo hieudoanm/browserverless \\',
+  '    --pattern "cli-browserverless-*"',
+  '$ chmod +x cli-browserverless-x86_64-unknown-linux-gnu',
+  '$ ./cli-browserverless-x86_64-unknown-linux-gnu screenshot https://example.com -o page.png',
   'Screenshot saved to page.png',
 ];
 
@@ -206,7 +206,7 @@ const HomePage: NextPage = () => (
         <p className="text-base-content/60 mt-6 text-center text-sm">
           Or build from source:{' '}
           <code className="bg-base-300 rounded px-1.5 py-0.5 font-mono text-xs">
-            cargo build --release -p browsers-cli
+            cargo build --release -p browserverless-cli
           </code>{' '}
           — see the{' '}
           <a

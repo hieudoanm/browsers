@@ -48,12 +48,12 @@ make format-check
 TypeScript package commands may also run inside `typescript/` or through pnpm:
 
 ```bash
-pnpm --filter @browsers/browser typecheck
-pnpm --filter @browsers/browser test
-pnpm --filter @browsers/browser lint:check
-pnpm --filter @browsers/browser format:check
-pnpm --filter @browsers/browser build
-pnpm --filter @browsers/browser package
+pnpm --filter @browserverless/browser typecheck
+pnpm --filter @browserverless/browser test
+pnpm --filter @browserverless/browser lint:check
+pnpm --filter @browserverless/browser format:check
+pnpm --filter @browserverless/browser build
+pnpm --filter @browserverless/browser package
 ```
 
 ## Conventions

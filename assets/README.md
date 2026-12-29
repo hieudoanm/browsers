@@ -1,6 +1,6 @@
 # assets/
 
-Branding sources and demo media for browsers.
+Branding sources and demo media for Browserverless.
 
 ## Layout
 
@@ -19,10 +19,10 @@ assets/
 
 ## Brand mark
 
-The logo/favicon glyph is the browsers mark. When the mark changes, source the
-glyph from a **`react-icons/pi` (Phosphor) icon SVG** — the same icon set the
-landing page uses — not a hand-drawn path. Keep the brand's background colour
-and stroke styling; regenerate PNGs afterwards.
+The logo/favicon glyph is the Browserverless mark. When the mark changes, source
+the glyph from a **`react-icons/pi` (Phosphor) icon SVG** — the same icon set
+the landing page uses — not a hand-drawn path. Keep the brand's background
+colour and stroke styling; regenerate PNGs afterwards.
 
 ## Regenerate
 

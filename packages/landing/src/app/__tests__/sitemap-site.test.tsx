@@ -8,7 +8,7 @@ describe('sitemap', () => {
     const mod = await import('../sitemap');
     const entries = mod.default();
     expect(entries.length).toBeGreaterThan(2);
-    expect(entries[0]?.url).toBe('https://hieudoanm.github.io/browsers/');
+    expect(entries[0]?.url).toBe('https://hieudoanm.github.io/browserverless/');
     expect(entries.some((e) => e.url.includes('/docs/'))).toBe(true);
     expect(entries.some((e) => e.priority === 1)).toBe(true);
   });
@@ -17,7 +17,7 @@ describe('sitemap', () => {
 describe('site constants', () => {
   it('exposes repository metadata', () => {
     expect(repositoryUrl).toContain('github.com');
-    expect(siteUrl).toContain('browsers');
+    expect(siteUrl).toContain('browserverless');
     expect(siteName.length).toBeGreaterThan(0);
     expect(docsBasePath).toBe('/docs');
   });

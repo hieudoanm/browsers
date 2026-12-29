@@ -21,7 +21,7 @@ describe('build packaging configuration', () => {
     };
     const makefile = readPackageFile('Makefile');
 
-    expect(packageJson.name).toBe('@browsers/browser');
+    expect(packageJson.name).toBe('@browserverless/browser');
     expect(makefile).toContain('NAME = browserverless-companion');
     expect(readManifest('v2').name).toBe('Browserverless Companion');
     expect(readManifest('v3').name).toBe('Browserverless Companion');

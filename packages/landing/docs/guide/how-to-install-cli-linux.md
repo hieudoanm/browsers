@@ -6,20 +6,21 @@ order: 60
 
 # How to install the browserverless CLI on Linux
 
-For x86_64 Linux distributions. The release asset is named `cli-browsers-*` but
-the binary inside is `browserverless`.
+For x86_64 Linux distributions. The release asset is named
+`cli-browserverless-*` but the binary inside is `browserverless`.
 
 ## Download
 
-1. Open the [downloads page](https://hieudoanm.github.io/browsers/downloads/)
-   and download **Linux** under **CLI** —
-   `cli-browsers-x86_64-unknown-linux-gnu`.
+1. Open the
+   [downloads page](https://hieudoanm.github.io/browserverless/downloads/) and
+   download **Linux** under **CLI** —
+   `cli-browserverless-x86_64-unknown-linux-gnu`.
 2. Make it executable, rename it to `browserverless`, and move it onto your
    `PATH`:
 
 ```sh
-chmod +x cli-browsers-x86_64-unknown-linux-gnu
-mv cli-browsers-x86_64-unknown-linux-gnu ~/.local/bin/browserverless
+chmod +x cli-browserverless-x86_64-unknown-linux-gnu
+mv cli-browserverless-x86_64-unknown-linux-gnu ~/.local/bin/browserverless
 ```
 
 3. Verify:

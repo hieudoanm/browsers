@@ -6,20 +6,21 @@ order: 60
 
 # How to install the browserverless CLI on macOS (Intel)
 
-For Intel-based Macs. The release asset is named `cli-browsers-*` but the binary
-inside is `browserverless`.
+For Intel-based Macs. The release asset is named `cli-browserverless-*` but the
+binary inside is `browserverless`.
 
 ## Download
 
-1. Open the [downloads page](https://hieudoanm.github.io/browsers/downloads/)
-   and download **macOS (Intel)** under **CLI** —
-   `cli-browsers-x86_64-apple-darwin`.
+1. Open the
+   [downloads page](https://hieudoanm.github.io/browserverless/downloads/) and
+   download **macOS (Intel)** under **CLI** —
+   `cli-browserverless-x86_64-apple-darwin`.
 2. Make it executable, rename it to `browserverless`, and move it onto your
    `PATH`:
 
 ```sh
-chmod +x cli-browsers-x86_64-apple-darwin
-mv cli-browsers-x86_64-apple-darwin ~/.local/bin/browserverless
+chmod +x cli-browserverless-x86_64-apple-darwin
+mv cli-browserverless-x86_64-apple-darwin ~/.local/bin/browserverless
 ```
 
 3. Verify:

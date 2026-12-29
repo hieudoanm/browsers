@@ -6,7 +6,7 @@ order: 1
 
 # Browserverless documentation
 
-**browserverless** is a lightweight browser runtime built on the
+**browserverless** is a browser for serverless workloads built on the
 [Servo](https://servo.org/) engine, shipped as a single Rust binary. It does not
 wrap Chromium, WebKit, or Gecko — Servo owns the web platform (HTML, CSS,
 JavaScript) and this project is a thin embedder shell around it.
@@ -36,13 +36,13 @@ JavaScript) and this project is a thin embedder shell around it.
 
 ## Workspace
 
-| Crate               | Responsibility                                              |
-| ------------------- | ----------------------------------------------------------- |
-| `browsers-core`     | Servo integration boundary: `BrowserContext`, `Page`        |
-| `browsers-headless` | Offscreen rendering: load → wait → screenshot / HTML dump   |
-| `browsers-cli`      | clap CLI, HTTP server, and MCP server; bin `browserverless` |
+| Crate                     | Responsibility                                              |
+| ------------------------- | ----------------------------------------------------------- |
+| `browserverless-core`     | Servo integration boundary: `BrowserContext`, `Page`        |
+| `browserverless-headless` | Offscreen rendering: load → wait → screenshot / HTML dump   |
+| `browserverless-cli`      | clap CLI, HTTP server, and MCP server; bin `browserverless` |
 
-The remaining `browsers-*` crates under `crates/` (`-css`, `-dom`, `-gui`,
+The remaining `browserverless-*` crates under `crates/` (`-css`, `-dom`, `-gui`,
 `-html`, `-layout`, `-network`, `-paint`, `-renderer`, `-style`) are an
 experimental pure-Rust engine kept for research. They are **not** workspace
 members and are not compiled — see the [roadmap](/docs/project/roadmap/).

@@ -35,13 +35,13 @@ check: test clippy fmt-check
 
 # Run CLI against a fixture page (headless screenshot)
 screenshot:
-	cargo run -p browsers-cli -- screenshot \
-		"file://$(CURDIR)/crates/browsers-cli/tests/fixtures/rendering/mvp.html" \
+	cargo run -p browserverless-cli -- screenshot \
+		"file://$(CURDIR)/crates/browserverless-cli/tests/fixtures/rendering/mvp.html" \
 		--output /tmp/screenshot.png
 
 # Open a headed window (loads https://example.com)
 gui:
-	cargo run -p browsers-cli -- open
+	cargo run -p browserverless-cli -- open
 
 # Build release binaries
 release:
@@ -57,17 +57,17 @@ update:
 
 # Per-crate test targets (workspace members)
 test-core:
-	cargo test -p browsers-core
+	cargo test -p browserverless-core
 
 test-headless:
-	cargo test -p browsers-headless
+	cargo test -p browserverless-headless
 
 test-cli:
-	cargo test -p browsers-cli
+	cargo test -p browserverless-cli
 
 # Run integration tests only
 test-integration:
-	cargo test -p browsers-cli --test '*'
+	cargo test -p browserverless-cli --test '*'
 
 # Help
 help:
@@ -87,8 +87,8 @@ help:
 	@echo "  release      - Build release binaries"
 	@echo "  bench        - Run benchmarks"
 	@echo "  update       - Update dependencies"
-	@echo "  test-core    - Test browsers-core"
-	@echo "  test-headless - Test browsers-headless"
-	@echo "  test-cli     - Test browsers-cli"
+	@echo "  test-core    - Test browserverless-core"
+	@echo "  test-headless - Test browserverless-headless"
+	@echo "  test-cli     - Test browserverless-cli"
 	@echo "  test-integration - Run CLI integration tests"
 	@echo "  help         - Show this help"

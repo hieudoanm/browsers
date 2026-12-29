@@ -20,7 +20,7 @@ Use:
 Store fixtures as:
 
 ```text
-crates/browsers-cli/tests/fixtures/rendering/
+crates/browserverless-cli/tests/fixtures/rendering/
 ├── basic/
 │   ├── page.html
 │   └── expected.png
@@ -46,7 +46,8 @@ Tests should verify:
 - dimensions are correct
 - pixels are acceptably close to the baseline
 
-Use a defined image-difference threshold rather than exact equality when platform rendering makes exact equality unrealistic.
+Use a defined image-difference threshold rather than exact equality when
+platform rendering makes exact equality unrealistic.
 
 ---
 
@@ -85,7 +86,8 @@ Leverage:
 
 When a Servo feature already works, do not reimplement it.
 
-When the application wrapper causes a failure, add an application-level regression test.
+When the application wrapper causes a failure, add an application-level
+regression test.
 
 ---
 

@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/browsers-cli",
-    "crates/browsers-core",
-    "crates/browsers-headless",
+    "crates/browserverless-cli",
+    "crates/browserverless-core",
+    "crates/browserverless-headless",
 ]
 
 [workspace.dependencies]

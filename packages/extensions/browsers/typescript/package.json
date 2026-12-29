@@ -1,5 +1,5 @@
 {
-  "name": "@browsers/browser",
+  "name": "@browserverless/browser",
   "version": "0.0.1",
   "private": true,
   "description": "Browserverless Companion browser extension scaffold for driving a local Browserverless server.",

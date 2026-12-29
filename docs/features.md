@@ -62,11 +62,10 @@ The first headless output should be PNG.
 Example:
 
 ```bash
-mybrowser \
-  --headless \
-  --viewport 1280x720 \
-  --screenshot screenshot.png \
-  https://example.com
+browserverless screenshot https://example.com \
+  --output screenshot.png \
+  --width 1280 \
+  --height 720
 ```
 
 API concept:
@@ -111,7 +110,8 @@ Full page:
 +----------------------+
 ```
 
-Do not fake full-page screenshots by simply enlarging the viewport until the page fits.
+Do not fake full-page screenshots by simply enlarging the viewport until the
+page fits.
 
 Use layout/content dimensions where Servo exposes the necessary information.
 
@@ -125,7 +125,8 @@ Do not introduce a second JavaScript engine.
 
 The application should expose only browser APIs that Servo supports.
 
-For custom application functionality, use explicit bindings rather than modifying the web platform unnecessarily.
+For custom application functionality, use explicit bindings rather than
+modifying the web platform unnecessarily.
 
 Never expose host capabilities such as:
 
@@ -171,7 +172,8 @@ For server mode, additionally consider:
 - localhost access
 - process lifetime
 
-Server rendering is potentially an SSRF service. Treat URL input as security-sensitive.
+Server rendering is potentially an SSRF service. Treat URL input as
+security-sensitive.
 
 ---
 
@@ -201,7 +203,8 @@ optional:
 
 The exact policy belongs in server configuration.
 
-MVP can start with an explicit trusted mode, but the insecure behavior must be documented.
+MVP can start with an explicit trusted mode, but the insecure behavior must be
+documented.
 
 ---
 

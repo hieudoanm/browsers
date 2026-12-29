@@ -1,7 +1,7 @@
-# @browsers/landing
+# @browserverless/landing
 
-Landing page + documentation site for browserverless — Next.js 16 static
-export deployed to GitHub Pages.
+Landing page + documentation site for browserverless — Next.js 16 static export
+deployed to GitHub Pages.
 
 ## Structure
 
@@ -22,7 +22,7 @@ front matter; `src/lib/docs.ts` turns them into static routes at
 ```bash
 pnpm install
 pnpm run dev       # dev server (no basePath)
-pnpm run build     # static export -> out/ (basePath /browsers in prod)
+pnpm run build     # static export -> out/ (basePath /browserverless in prod)
 pnpm run lint
 pnpm run typecheck
 pnpm run format
@@ -31,4 +31,4 @@ pnpm run format
 ## Deployment
 
 CI builds this package and deploys `out/` to GitHub Pages — the site lives at
-`https://hieudoanm.github.io/browsers/`.
+`https://hieudoanm.github.io/browserverless/`.

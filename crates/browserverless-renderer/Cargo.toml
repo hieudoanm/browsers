@@ -1,0 +1,13 @@
+[package]
+name = "browserverless-renderer"
+version = "0.0.1"
+edition = "2021"
+
+[dependencies]
+browserverless-paint = { path = "../browserverless-paint" }
+browserverless-layout = { path = "../browserverless-layout" }
+browserverless-css = { path = "../browserverless-css" }
+image = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]

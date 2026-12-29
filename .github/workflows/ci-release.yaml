@@ -41,7 +41,7 @@ jobs:
           fi
           gh api "repos/${{ github.repository }}/actions/runs/${run_id}/artifacts?per_page=100" \
             --jq '.artifacts[].name' | while read -r name; do
-              case "$name" in cli-browsers-*) gh run download "${run_id}" --name "$name" --dir dist || echo "::warning::Failed to download artifact ${name} (expired?)" ;; esac
+              case "$name" in cli-browserverless-*) gh run download "${run_id}" --name "$name" --dir dist || echo "::warning::Failed to download artifact ${name} (expired?)" ;; esac
             done
       - name: Delete existing latest release
         env:

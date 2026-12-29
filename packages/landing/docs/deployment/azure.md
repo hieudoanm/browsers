@@ -1,6 +1,8 @@
 ---
 title: Azure
-description: Deploy browserverless serve on Azure with Container Instances or Azure Container Apps.
+description:
+  Deploy browserverless serve on Azure with Container Instances or Azure
+  Container Apps.
 order: 11
 ---
 
@@ -11,7 +13,7 @@ Two good fits, depending on how much orchestration you want:
 - **Azure Container Instances (ACI)** — fastest path, one `az` command, no
   cluster to manage.
 - **Azure Container Apps (ACA)** — KEDA-scaled containers with revisions,
-domains, and Dapr support when you need autoscaling.
+  domains, and Dapr support when you need autoscaling.
 
 Both run the same image; build it once and push to **Azure Container Registry**
 (ACR).
@@ -25,8 +27,8 @@ az acr build -r myregistry -t browserverless:latest \
   --platform linux/amd64 .
 ```
 
-`az acr build` runs the root `Dockerfile` in Azure — no local Docker or
-`buildx` needed.
+`az acr build` runs the root `Dockerfile` in Azure — no local Docker or `buildx`
+needed.
 
 ## 2. Azure Container Instances
 
@@ -46,17 +48,17 @@ az container create \
 
 ACI gives the container a public FQDN on port 8080:
 `http://browserverless-unique.eastus.azurecontainer.io`. Add
-`--secure-environment-variables` for anything sensitive. Probe
-`/api/v1/health` for readiness — the image already declares it as a
-`HEALTHCHECK`, which ACI surfaces as container state.
+`--secure-environment-variables` for anything sensitive. Probe `/api/v1/health`
+for readiness — the image already declares it as a `HEALTHCHECK`, which ACI
+surfaces as container state.
 
 ## 3. Azure Container Apps (production)
 
 ```bash
-az containerapp env create -n cae-browsers -g rg-browserverless -l eastus
+az containerapp env create -n cae-browserverless -g rg-browserverless -l eastus
 az containerapp create \
   -n browserverless -g rg-browserverless \
-  --environment cae-browsers \
+  --environment cae-browserverless \
   --image myregistry.azurecr.io/browserverless:latest \
   --target-port 8080 \
   --ingress external \
@@ -66,8 +68,7 @@ az containerapp create \
 
 ACA injects `PORT` itself; the image's `CMD` already honors it. Because the
 server serializes requests, keep `--min-replicas` at the concurrency level you
-actually need rather than relying on per-request scale-out — each replica is
-one render at a time.
+actually need rather than relying on per-request scale-out — each replica is one
+render at a time.
 
-Related: [Docker](/docs/deployment/docker/),
-[HTTP API](/docs/api/http-api/).
+Related: [Docker](/docs/deployment/docker/), [HTTP API](/docs/api/http-api/).

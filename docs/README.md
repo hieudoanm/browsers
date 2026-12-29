@@ -42,10 +42,10 @@ Product strategy · Functional requirements · Architecture · Delivery roadmap
 
 ## 1. Product vision
 
-A lightweight browser application powered by **Servo** — one Rust codebase,
-one browser engine, two execution modes: **headed** (`mybrowser <url>`) and
-**headless** (`mybrowser --headless` / `mybrowser-server`). Servo-only by
-policy: no Chromium/CEF/CEF/Gecko/WebKit embedding.
+A browser for serverless workloads powered by **Servo** — one Rust codebase, one
+browser engine, two execution modes: **headed** (`browserverless open <url>`)
+and **headless** (`browserverless headless` / `browserverless serve`).
+Servo-only by policy: no Chromium/CEF/CEF/Gecko/WebKit embedding.
 
 ## 2. Target users
 

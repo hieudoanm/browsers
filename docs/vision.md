@@ -1,24 +1,27 @@
-# Vision — Lightweight Servo Browser
+# Vision — Serverless Servo Browser
 
 ## 0. Mission
 
-This repository builds a **lightweight browser application powered by Servo**.
+This repository builds a **browser for serverless workloads powered by Servo**.
 
 The project is intentionally **Servo-only as its browser engine**:
 
 - Do not build a browser engine from scratch.
-- Do not embed Chromium, CEF, Gecko, WebKit, WebKitGTK, WebView2, Electron, or Tauri WebView as an alternative engine.
+- Do not embed Chromium, CEF, Gecko, WebKit, WebKitGTK, WebView2, Electron, or
+  Tauri WebView as an alternative engine.
 - Use Servo's embedding API and Servo's own crates where appropriate.
-- Build the browser product, shell, CLI, server interface, configuration, storage policy, and user experience around Servo.
+- Build the browser product, shell, CLI, server interface, configuration,
+  storage policy, and user experience around Servo.
 
 The defining product requirement is:
 
-> **One Rust codebase, one browser engine, two execution modes: headed and headless.**
+> **One Rust codebase, one browser engine, two execution modes: headed and
+> headless.**
 
 ### Headed mode
 
 ```text
-mybrowser https://example.com
+browserverless open https://example.com
 ```
 
 Opens an interactive desktop browser.
@@ -26,7 +29,7 @@ Opens an interactive desktop browser.
 ### Headless mode
 
 ```text
-mybrowser --headless https://example.com
+browserverless headless https://example.com
 ```
 
 Runs without an interactive browser window and can be used for:
@@ -42,7 +45,7 @@ Runs without an interactive browser window and can be used for:
 ### Server mode
 
 ```text
-mybrowser-server --bind 0.0.0.0:8080
+browserverless serve --bind 0.0.0.0:8080
 ```
 
 The server uses the same Servo browser core as the desktop application.
@@ -105,7 +108,9 @@ The application MUST NOT maintain two independent rendering implementations.
 
 Servo is an actively evolving embeddable browser engine.
 
-At the time this document was written, Servo provides a `servo` crate intended for embedding, but its embedding API is still pre-1.0 and can change between releases.
+At the time this document was written, Servo provides a `servo` crate intended
+for embedding, but its embedding API is still pre-1.0 and can change between
+releases.
 
 Therefore:
 
@@ -116,7 +121,8 @@ Therefore:
 5. Upgrade Servo deliberately.
 6. Run the complete browser test suite after every Servo upgrade.
 
-Prefer the current stable/LTS Servo release when appropriate rather than tracking an arbitrary Git revision.
+Prefer the current stable/LTS Servo release when appropriate rather than
+tracking an arbitrary Git revision.
 
 The project should not assume Servo's API is permanently stable.
 

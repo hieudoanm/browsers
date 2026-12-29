@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/downloads/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/browsers';
+const GITHUB = 'https://github.com/hieudoanm/browserverless';
 const RELEASES = `${GITHUB}/releases/latest/download`;
 const RELEASE_PAGE = `${GITHUB}/releases/latest`;
 
@@ -24,7 +24,7 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'Apple Silicon',
-        href: `${RELEASES}/cli-browsers-aarch64-apple-darwin`,
+        href: `${RELEASES}/cli-browserverless-aarch64-apple-darwin`,
       },
     ],
   },
@@ -33,7 +33,10 @@ const CLI: DownloadCell[] = [
     icon: PiAppleLogo,
     desc: 'Intel-based Macs.',
     assets: [
-      { label: 'Intel', href: `${RELEASES}/cli-browsers-x86_64-apple-darwin` },
+      {
+        label: 'Intel',
+        href: `${RELEASES}/cli-browserverless-x86_64-apple-darwin`,
+      },
     ],
   },
   {
@@ -43,11 +46,11 @@ const CLI: DownloadCell[] = [
     assets: [
       {
         label: 'x86_64',
-        href: `${RELEASES}/cli-browsers-x86_64-unknown-linux-gnu`,
+        href: `${RELEASES}/cli-browserverless-x86_64-unknown-linux-gnu`,
       },
       {
         label: 'ARM64',
-        href: `${RELEASES}/cli-browsers-aarch64-unknown-linux-gnu`,
+        href: `${RELEASES}/cli-browserverless-aarch64-unknown-linux-gnu`,
       },
     ],
   },

@@ -1,9 +1,10 @@
 # Browserverless Companion
 
 A browser extension workspace for
-[Browserverless](https://github.com/hieudoanm/browsers). It connects Chromium-,
-Firefox-, and Safari-family browsers to a locally running `browserverless serve`
-instance and can download the active page as rendered HTML or a PNG screenshot.
+[Browserverless](https://github.com/hieudoanm/browserverless). It connects
+Chromium-, Firefox-, and Safari-family browsers to a locally running
+`browserverless serve` instance and can download the active page as rendered
+HTML or a PNG screenshot.
 
 The TypeScript package is intentionally small and dependency-free at runtime.
 The workspace isolates WebExtension build ownership from Safari packaging:
@@ -40,17 +41,17 @@ make safari          # macOS: refresh dist/v3 and package the Safari wrapper
 The same package commands are available through pnpm:
 
 ```bash
-pnpm --filter @browsers/browser typecheck
-pnpm --filter @browsers/browser test
-pnpm --filter @browsers/browser lint:check
-pnpm --filter @browsers/browser build
-pnpm --filter @browsers/browser package
+pnpm --filter @browserverless/browser typecheck
+pnpm --filter @browserverless/browser test
+pnpm --filter @browserverless/browser lint:check
+pnpm --filter @browserverless/browser build
+pnpm --filter @browserverless/browser package
 ```
 
 Run the local API server separately:
 
 ```bash
-cargo run -p browsers-cli -- serve --bind 127.0.0.1:8080
+cargo run -p browserverless-cli -- serve --bind 127.0.0.1:8080
 ```
 
 ## Install for development

@@ -1,16 +1,18 @@
 # Browserverless
 
-[![CI](https://github.com/hieudoanm/browsers/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/browsers/actions/workflows/ci.yaml)
+[![CI](https://github.com/hieudoanm/browserverless/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/browserverless/actions/workflows/ci.yaml)
 
-A lightweight browser runtime built on the **Servo** engine, with one Rust codebase and
-two execution modes:
+A browser for serverless workloads built on the **Servo** engine, with one Rust
+codebase and two execution modes:
 
-- **Headed** — interactive desktop window (winit + Servo `WindowRenderingContext`).
-- **Headless** — offscreen rendering and PNG screenshots (Servo `SoftwareRenderingContext`),
-  no window, desktop session, or monitor required.
+- **Headed** — interactive desktop window (winit + Servo
+  `WindowRenderingContext`).
+- **Headless** — offscreen rendering and PNG screenshots (Servo
+  `SoftwareRenderingContext`), no window, desktop session, or monitor required.
 
-The project intentionally does **not** roll its own HTML/CSS/JS engine and never embedded
-Chromium/WebKit/Gecko. Servo owns the web platform; this repo is a thin embedder shell.
+The project intentionally does **not** roll its own HTML/CSS/JS engine and never
+embedded Chromium/WebKit/Gecko. Servo owns the web platform; this repo is a thin
+embedder shell.
 
 ## Screenshots
 
@@ -20,22 +22,22 @@ Chromium/WebKit/Gecko. Servo owns the web platform; this repo is a thin embedder
 
 ## Workspace
 
-| Crate                      | Responsibility                                                        |
-| -------------------------- | --------------------------------------------------------------------- |
-| `crates/browsers-core`     | Servo integration boundary: `BrowserContext`, `Page`, rendering setup |
-| `crates/browsers-headless` | Offscreen execution: load → wait → screenshot / HTML scrape           |
-| `crates/browsers-cli`      | clap CLI + `serve` HTTP API + `mcp serve` MCP server                  |
+| Crate                            | Responsibility                                                        |
+| -------------------------------- | --------------------------------------------------------------------- |
+| `crates/browserverless-core`     | Servo integration boundary: `BrowserContext`, `Page`, rendering setup |
+| `crates/browserverless-headless` | Offscreen execution: load → wait → screenshot / HTML scrape           |
+| `crates/browserverless-cli`      | clap CLI + `serve` HTTP API + `mcp serve` MCP server                  |
 
-The bin is `browserverless`; the compile package is `browsers-cli`.
+The bin is `browserverless`; the compile package is `browserverless-cli`.
 
-Nine further `browsers-*` crates (`-css`, `-dom`, `-gui`, `-html`,
+Nine further `browserverless-*` crates (`-css`, `-dom`, `-gui`, `-html`,
 `-layout`, `-network`, `-paint`, `-renderer`, `-style`) are an experimental
-pure-Rust engine prototype — intentionally **not** workspace members; see
-the [roadmap docs](https://hieudoanm.github.io/browsers/docs/project/roadmap/).
+pure-Rust engine prototype — intentionally **not** workspace members; see the
+[roadmap docs](https://hieudoanm.github.io/browserverless/docs/project/roadmap/).
 
 `packages/landing` is the Next.js static site (marketing page + docs) deployed
-to GitHub Pages; `packages/extensions/browsers` is the companion browser-extension
-scaffold; `assets/` holds the canonical branding SVGs.
+to GitHub Pages; `packages/extensions/browsers` is the companion
+browser-extension scaffold; `assets/` holds the canonical branding SVGs.
 
 ## Build
 
@@ -52,44 +54,45 @@ pnpm build
 
 ```bash
 # Screenshot a URL (headless)
-cargo run -p browsers-cli -- screenshot \
+cargo run -p browserverless-cli -- screenshot \
   https://example.com --output /tmp/example.png \
   --width 1280 --height 720 --timeout 60000
 
 # Scrape the full HTML of a URL to a file (headless)
-cargo run -p browsers-cli -- scrape \
+cargo run -p browserverless-cli -- scrape \
   https://example.com --output /tmp/example.html --timeout 60000
 
 # Headless load-and-exit
-cargo run -p browsers-cli -- headless https://example.com --timeout 30000
+cargo run -p browserverless-cli -- headless https://example.com --timeout 30000
 
 # Measure peak RSS + duration for a URL (headless)
-cargo run -p browsers-cli -- memory \
+cargo run -p browserverless-cli -- memory \
   https://example.com --timeout 60000 --observe 8000
 
 # Serve the headless rendering web API on http://127.0.0.1:8080
-cargo run -p browsers-cli -- serve --bind 127.0.0.1:8080
+cargo run -p browserverless-cli -- serve --bind 127.0.0.1:8080
 
 # Serve the Model Context Protocol on stdio
-cargo run -p browsers-cli -- mcp serve
+cargo run -p browserverless-cli -- mcp serve
 
 # Headed window (currently loads a hardcoded https://example.com)
-cargo run -p browsers-cli -- open
+cargo run -p browserverless-cli -- open
 ```
 
-CLI flags: `screenshot <url> [--output screenshot.png] [--width 1280]
-[--height 720] [--timeout 30000]`; `scrape <url> [-o page.html] [--timeout 30000]`
-(omit `-o` to print to stdout); `memory <url> [--timeout 30000] [--observe 5000]`;
-`serve [--bind 127.0.0.1:8080] [--port 8080] [--width 1280] [--height 720]
-[--timeout 30000]` (`--port` overrides the port in `--bind`).
-`mcp serve [--width 1280] [--height 720] [--timeout 30000]`.
-The URL is positional and must be absolute (`file://`, `http://`, `https://`).
-Use a release build for meaningful timings (`cargo build --release`).
+CLI flags:
+`screenshot <url> [--output screenshot.png] [--width 1280] [--height 720] [--timeout 30000]`;
+`scrape <url> [-o page.html] [--timeout 30000]` (omit `-o` to print to stdout);
+`memory <url> [--timeout 30000] [--observe 5000]`;
+`serve [--bind 127.0.0.1:8080] [--port 8080] [--width 1280] [--height 720] [--timeout 30000]`
+(`--port` overrides the port in `--bind`).
+`mcp serve [--width 1280] [--height 720] [--timeout 30000]`. The URL is
+positional and must be absolute (`file://`, `http://`, `https://`). Use a
+release build for meaningful timings (`cargo build --release`).
 
-On startup the server prints a boxed banner with the `http://ip:port` URL and the
-raw `ip:port`, using the machine's external (LAN) IP when discoverable. Each
-request is logged to stdout as `[timestamp] req=N <METHOD> <path> -> <status>
-(<duration>ms)`, e.g.
+On startup the server prints a boxed banner with the `http://ip:port` URL and
+the raw `ip:port`, using the machine's external (LAN) IP when discoverable. Each
+request is logged to stdout as
+`[timestamp] req=N <METHOD> <path> -> <status> (<duration>ms)`, e.g.
 
 ```text
 [2026-08-28 09:10:42] req=1 POST /api/v1/scrape -> 200 (459ms)
@@ -105,9 +108,9 @@ POST /api/v1/screenshot        -> 200 <PNG of url> (image/png)
                                   body: {"url": "https://..."}
 ```
 
-The scrape body is the page's full HTML; the screenshot body is the page rendered
-at the serve viewport (`--width`/`--height`, default 1280x720). Both carry
-metadata about the URL and the request cost as response headers:
+The scrape body is the page's full HTML; the screenshot body is the page
+rendered at the serve viewport (`--width`/`--height`, default 1280x720). Both
+carry metadata about the URL and the request cost as response headers:
 
 ```yaml
 x-browserverless-url:          final URL after redirects (location.href)
@@ -117,9 +120,10 @@ x-browserverless-memory-kb:    peak RSS increase attributed to the request
 x-browserverless-duration-ms:  wall time for the request
 ```
 
-Only `http`/`https` targets are allowed (400 otherwise); missing `url` or invalid
-JSON body is 400; a non-POST on `/api/v1/scrape` or `/api/v1/screenshot` is 405;
-unknown paths are 404; render timeouts are 504. Details in the [architecture docs](https://hieudoanm.github.io/browsers/docs/project/architecture/)
+Only `http`/`https` targets are allowed (400 otherwise); missing `url` or
+invalid JSON body is 400; a non-POST on `/api/v1/scrape` or `/api/v1/screenshot`
+is 405; unknown paths are 404; render timeouts are 504. Details in the
+[architecture docs](https://hieudoanm.github.io/browserverless/docs/project/architecture/)
 §Server Mode.
 
 ### MCP
@@ -147,13 +151,15 @@ answered.
 
 Servo initialises process-wide state that panics if a second browser is
 constructed, so the server builds one browser on first use and gives each tool
-call a fresh page within it. Details in the [architecture docs](https://hieudoanm.github.io/browsers/docs/project/architecture/) §MCP.
+call a fresh page within it. Details in the
+[architecture docs](https://hieudoanm.github.io/browserverless/docs/project/architecture/)
+§MCP.
 
 `browserverless mcp serve --http 127.0.0.1:8080` also accepts `--http <addr>`
 (and `--token <token>`, or the `MCP_AUTH_TOKEN` environment variable) to serve
-the same MCP surface over streamable HTTP at `http://<addr>/mcp` — the
-transport used by ChatGPT connectors and remote Claude clients. When a token
-is configured, every request must carry `Authorization: Bearer <token>`.
+the same MCP surface over streamable HTTP at `http://<addr>/mcp` — the transport
+used by ChatGPT connectors and remote Claude clients. When a token is
+configured, every request must carry `Authorization: Bearer <token>`.
 
 ## Test / check
 
@@ -168,20 +174,24 @@ binaries, plus the landing build/deploy to GitHub Pages).
 
 ## Docs
 
-- `CONTRIBUTING.md` — build/run/test, conventions, troubleshooting, Servo upgrade steps.
+- `CONTRIBUTING.md` — build/run/test, conventions, troubleshooting, Servo
+  upgrade steps.
 - `AGENTS.md` — the project spec (mission, phase plan, conventions).
 - `packages/landing/docs/` — published docs site (deployed to GitHub Pages at
-  `https://hieudoanm.github.io/browsers/docs/`): overview, getting started, CLI
-  reference, HTTP API, MCP, architecture (incl. Servo integration notes),
-  packaging/releases, and roadmap.
+  `https://hieudoanm.github.io/browserverless/docs/`): overview, getting
+  started, CLI reference, HTTP API, MCP, architecture (incl. Servo integration
+  notes), packaging/releases, and roadmap.
 
 ## Known constraints (summary)
 
 - Servo initializes **once per process** (`opts`/`prefs` are process-global).
-- Use one page per `BrowserContext`; multi-page in one context is unreliable today.
-- Initial navigation must be passed via `WebViewBuilder::url()`, not `webview.load()`
-  afterwards (a load race produced the all-white-screenshot bug; now fixed with a
-  regression test). Details in the [architecture docs](https://hieudoanm.github.io/browsers/docs/project/architecture/) §Servo Integration Notes.
+- Use one page per `BrowserContext`; multi-page in one context is unreliable
+  today.
+- Initial navigation must be passed via `WebViewBuilder::url()`, not
+  `webview.load()` afterwards (a load race produced the all-white-screenshot
+  bug; now fixed with a regression test). Details in the
+  [architecture docs](https://hieudoanm.github.io/browserverless/docs/project/architecture/)
+  §Servo Integration Notes.
 
 ## License
 

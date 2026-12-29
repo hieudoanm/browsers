@@ -89,7 +89,7 @@ Tasks:
 Acceptance:
 
 ```bash
-mybrowser https://example.com
+browserverless open https://example.com
 ```
 
 works on the first supported desktop target.
@@ -132,10 +132,8 @@ Tasks:
 Acceptance:
 
 ```bash
-mybrowser \
-  --headless \
-  --screenshot output.png \
-  https://example.com
+browserverless screenshot https://example.com \
+  --output output.png
 ```
 
 works without a visible browser window.
@@ -158,7 +156,8 @@ Implement:
 
 Acceptance:
 
-Repeated renders of the same fixture produce stable results within the defined image-diff threshold.
+Repeated renders of the same fixture produce stable results within the defined
+image-diff threshold.
 
 ---
 
@@ -167,12 +166,12 @@ Repeated renders of the same fixture produce stable results within the defined i
 Implement:
 
 ```text
---headless
---viewport
---screenshot
---timeout
---user-agent
---script
+open <url>
+headless <url>
+screenshot <url> [--output] [--width] [--height] [--timeout]
+scrape <url> [--output] [--timeout]
+serve [--bind] [--port] [--width] [--height] [--timeout]
+mcp serve
 --version
 ```
 
@@ -330,7 +329,7 @@ The first major milestone is:
 ### Headed
 
 ```bash
-mybrowser tests/fixtures/basic.html
+browserverless open "file://$(pwd)/tests/fixtures/basic.html"
 ```
 
 Must display the page.
@@ -338,11 +337,10 @@ Must display the page.
 ### Headless
 
 ```bash
-mybrowser \
-  --headless \
-  --viewport 800x600 \
-  --screenshot /tmp/basic.png \
-  tests/fixtures/basic.html
+browserverless screenshot "file://$(pwd)/tests/fixtures/basic.html" \
+  --output /tmp/basic.png \
+  --width 800 \
+  --height 600
 ```
 
 Must produce a valid PNG.
@@ -350,7 +348,7 @@ Must produce a valid PNG.
 ### Server
 
 ```bash
-mybrowser-server --bind 127.0.0.1:8080
+browserverless serve --bind 127.0.0.1:8080
 ```
 
 Then:

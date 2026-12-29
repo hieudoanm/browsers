@@ -6,11 +6,11 @@ order: 7
 
 # Roadmap
 
-Phase tracking for the browserverless embedder, against `AGENTS.md` §46.
-Status as of 2026-11.
+Phase tracking for the browserverless embedder, against `AGENTS.md` §46. Status
+as of 2026-11.
 
-| Phase | Name                    | Status                                                                                                                                                                                |
-| ----- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase | Name                    | Status                                                                                                                                                                                 |
+| ----- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0     | Repository bootstrap    | ✅ `cargo check/test/fmt/clippy` green (3-crate workspace)                                                                                                                             |
 | 1     | Servo smoke test        | ✅ Servo embeds; WebView + SoftwareRenderingContext; local HTML renders                                                                                                                |
 | 2     | Headed browser          | ✅ winit window + `WindowRenderingContext` + paint/present loop                                                                                                                        |
@@ -27,15 +27,16 @@ Status as of 2026-11.
 ## Verified milestone (Phase 4 acceptance)
 
 ```bash
-cargo run -p browsers-cli -- screenshot \
-  file://$(pwd)/crates/browsers-cli/tests/fixtures/rendering/mvp.html \
+cargo run -p browserverless-cli -- screenshot \
+  file://$(pwd)/crates/browserverless-cli/tests/fixtures/rendering/mvp.html \
   --output /tmp/mvp.png --width 800 --height 600 --timeout 60000
 ```
 
 ## Immediate next work (priority order)
 
-1. **Server hardening** (Phase 8) — separate `server` crate/bin, SSRF protections,
-   concurrency/response limits, JSON + PNG render endpoints, graceful shutdown.
+1. **Server hardening** (Phase 8) — separate `server` crate/bin, SSRF
+   protections, concurrency/response limits, JSON + PNG render endpoints,
+   graceful shutdown.
 2. **Deterministic rendering** (Phase 5) — local HTTP test server + image-diff
    golden tests for the existing fixtures.
 3. **Headless CLI flags** (Phase 6) — `--script`, `--user-agent`, `--version`,
@@ -46,11 +47,11 @@ cargo run -p browsers-cli -- screenshot \
 
 ## The experimental engine crates
 
-`crates/browsers-{css,dom,gui,html,layout,network,paint,renderer,style}` are a
-from-scratch HTML/CSS/layout/paint prototype explored before the project
+`crates/browserverless-{css,dom,gui,html,layout,network,paint,renderer,style}`
+are a from-scratch HTML/CSS/layout/paint prototype explored before the project
 committed to embedding Servo. They are preserved under conventional names for
-reference and possible future use (e.g. a non-Servo fallback renderer), but
-they are intentionally **not** workspace members: several dependencies are not
-yet wired and `browsers-gui` depends on a planned `browsers-browser` crate
-that does not exist yet. Their original task breakdown (tasks 001–018) has
+reference and possible future use (e.g. a non-Servo fallback renderer), but they
+are intentionally **not** workspace members: several dependencies are not yet
+wired and `browserverless-gui` depends on a planned `browserverless-browser`
+crate that does not exist yet. Their original task breakdown (tasks 001–018) has
 been removed; the crates themselves remain the reference.

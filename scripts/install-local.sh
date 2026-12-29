@@ -52,7 +52,7 @@ if [[ "$needs_build" -eq 1 ]]; then
         exit 1
     fi
     echo "Building release binary (this may take a while)..."
-    cargo build --release -p browsers-cli
+    cargo build --release -p browserverless-cli
 fi
 
 if [[ ! -x "$BINARY" ]]; then

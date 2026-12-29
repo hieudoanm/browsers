@@ -1,21 +1,20 @@
-# AGENTS.md — browsers
+# AGENTS.md — browserverless
 
-Lightweight browser application powered by Servo — one Rust codebase, one
-browser engine, two execution modes: headed and headless. This file is the
-agent entry point; the full design guide lives in `docs/` (see the index at
-the bottom).
+Serverless browser application powered by Servo — one Rust codebase, one browser
+engine, two execution modes: headed and headless. This file is the agent entry
+point; the full design guide lives in `docs/` (see the index at the bottom).
 
 ## Layout
 
-- `crates/browsers-core` — Servo embedding boundary: `BrowserConfig`,
-  `BrowserContext`, `Page`, `PageDelegate`. Consumers never import `servo`
-  types directly.
-- `crates/browsers-headless` — offscreen rendering wrapper
+- `crates/browserverless-core` — Servo embedding boundary: `BrowserConfig`,
+  `BrowserContext`, `Page`, `PageDelegate`. Consumers never import `servo` types
+  directly.
+- `crates/browserverless-headless` — offscreen rendering wrapper
   (`HeadlessBrowser`, `ScrapeResult`, `ScreenshotResult`).
-- `crates/browsers-cli` — `browserverless` binary: headed shell (winit),
+- `crates/browserverless-cli` — `browserverless` binary: headed shell (winit),
   HTTP server (`serve`), MCP server (`mcp`).
-- `crates/browsers-{css,dom,gui,html,layout,network,paint,renderer,style}` —
-  pure-Rust engine prototype; **not** workspace members.
+- `crates/browserverless-{css,dom,gui,html,layout,network,paint,renderer,style}`
+  — pure-Rust engine prototype; **not** workspace members.
 - `packages/landing` — Next.js static site + docs → GitHub Pages.
 - `docs/` — the full design guide, split by topic (index below).
 - `Makefile` — `build`/`test`/`clippy`/`screenshot`/`gui`/`bench` targets.
@@ -29,23 +28,24 @@ make clippy         # clippy -D warnings
 make check          # test + clippy + fmt-check
 make screenshot     # headless screenshot of a fixture page
 make gui            # headed browser on a fixture page
-cargo build -p browsers-cli   # binary: target/release/browserverless
+cargo build -p browserverless-cli   # binary: target/release/browserverless
 ```
 
 ## Conventions
 
 - Servo is the **only** browser engine — never embed Chromium, CEF, Gecko,
   WebKit, Electron, Tauri WebView, or use Playwright/Puppeteer as the engine.
-- Servo integration stays inside `browsers-core`; the rest of the app depends
-  on project-level types (`Page`, `BrowserContext`), never raw Servo types.
-- Servo is process-global: exactly one `BrowserContext` per process; tests
-  that need a browser share a single test function.
+- Servo integration stays inside `browserverless-core`; the rest of the app
+  depends on project-level types (`Page`, `BrowserContext`), never raw Servo
+  types.
+- Servo is process-global: exactly one `BrowserContext` per process; tests that
+  need a browser share a single test function.
 - Server mode is a thin layer over headless mode and must use Servo — never a
   custom HTML renderer. Remote URLs are security-sensitive (SSRF); see
   `docs/features.md` §21 for the URL policy.
 - Binary name `browserverless` is a product contract; MCP transport rules
   (stdout = frames only, 8 MiB cap) are contractual — see
-  `crates/browsers-cli/AGENTS.md`.
+  `crates/browserverless-cli/AGENTS.md`.
 
 ## Validation
 

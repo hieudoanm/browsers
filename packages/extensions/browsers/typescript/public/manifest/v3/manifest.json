@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "description": "Send the active page to a local Browserverless server for HTML scraping and PNG screenshots.",
   "author": "Hieu Doan",
-  "homepage_url": "https://github.com/hieudoanm/browsers",
+  "homepage_url": "https://github.com/hieudoanm/browserverless",
   "icons": {
     "16": "icons/16x16.png",
     "32": "icons/32x32.png",

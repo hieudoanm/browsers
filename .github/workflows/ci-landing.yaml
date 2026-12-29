@@ -47,16 +47,16 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck landing
-        run: pnpm --filter @browsers/landing run typecheck
+        run: pnpm --filter @browserverless/landing run typecheck
 
       - name: Lint landing
-        run: pnpm --filter @browsers/landing run lint
+        run: pnpm --filter @browserverless/landing run lint
 
       - name: Coverage-test landing
-        run: pnpm --filter @browsers/landing run test:coverage
+        run: pnpm --filter @browserverless/landing run test:coverage
 
       - name: Build landing (Next.js static export)
-        run: pnpm --filter @browsers/landing run build
+        run: pnpm --filter @browserverless/landing run build
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/master'

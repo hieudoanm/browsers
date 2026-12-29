@@ -3,9 +3,11 @@
 ## CLI
 
 ```bash
-mybrowser <url> [--headed]
-mybrowser --headless <url> [--viewport WxH] [--screenshot out.png] [--wait <cond>]
-mybrowser-server --bind <addr> [--port <n>]
+browserverless open <url>
+browserverless headless <url> [--width 1280] [--height 720] [--timeout 30000] [--wait 3000]
+browserverless screenshot <url> [--output out.png] [--width 1280] [--height 720] [--timeout 30000]
+browserverless scrape <url> [--output page.html] [--timeout 30000]
+browserverless serve --bind <addr> [--port <n>]
 ```
 
 ## Headless server (planned contract)

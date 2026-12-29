@@ -10,8 +10,8 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('browserve
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/browsers';
-const BASE = process.env.NODE_ENV === 'production' ? '/browsers' : '';
+const GITHUB = 'https://github.com/hieudoanm/browserverless';
+const BASE = process.env.NODE_ENV === 'production' ? '/browserverless' : '';
 const LOGO = `${BASE}/logo.svg`;
 
 const NAV_LINKS = [
@@ -25,7 +25,7 @@ const DESCRIPTION =
   'A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/browsers/'),
+  metadataBase: new URL('https://hieudoanm.github.io/browserverless/'),
   title: {
     default: 'browserverless — a browser without the window',
     template: '%s — browserverless',
@@ -38,14 +38,16 @@ export const metadata: Metadata = {
     'Rust',
     'web scraping',
   ],
-  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/browsers' }],
+  authors: [
+    { name: 'hieudoan', url: 'https://github.com/hieudoanm/browserverless' },
+  ],
   category: 'software',
   openGraph: {
     siteName: 'browserverless',
     type: 'website',
     title: 'browserverless — a browser without the window',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/browsers/',
+    url: 'https://hieudoanm.github.io/browserverless/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -63,7 +65,7 @@ const JSON_LD = {
     {
       '@type': 'WebSite',
       name: 'browserverless',
-      url: 'https://hieudoanm.github.io/browsers/',
+      url: 'https://hieudoanm.github.io/browserverless/',
       description:
         'A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.',
     },
@@ -73,8 +75,8 @@ const JSON_LD = {
       applicationCategory: 'UtilitiesApplication',
       description:
         'A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.',
-      url: 'https://hieudoanm.github.io/browsers/',
-      codeRepository: 'https://github.com/hieudoanm/browsers',
+      url: 'https://hieudoanm.github.io/browserverless/',
+      codeRepository: 'https://github.com/hieudoanm/browserverless',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],

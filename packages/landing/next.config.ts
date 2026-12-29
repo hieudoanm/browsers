@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
 
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under /browsers/
-  basePath: NODE_ENV === 'production' ? '/browsers' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/browsers' : '',
+  // GitHub Pages project site lives under /browserverless/
+  basePath: NODE_ENV === 'production' ? '/browserverless' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/browserverless' : '',
   images: { unoptimized: true },
 };
 

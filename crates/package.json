@@ -1,5 +1,5 @@
 {
-  "name": "@browsers/cli",
+  "name": "@browserverless/cli",
   "version": "0.0.1",
   "description": "A CLI and headless browser server powered by Servo",
   "private": true,

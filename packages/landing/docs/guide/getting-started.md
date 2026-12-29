@@ -1,6 +1,8 @@
 ---
 title: Getting started
-description: Install a prebuilt binary or build from source, then take your first screenshot.
+description:
+  Install a prebuilt binary or build from source, then take your first
+  screenshot.
 order: 2
 ---
 
@@ -9,13 +11,13 @@ order: 2
 ## Install a prebuilt binary
 
 Release builds are published to the
-[GitHub Releases](https://github.com/hieudoanm/browsers/releases) page:
+[GitHub Releases](https://github.com/hieudoanm/browserverless/releases) page:
 
 ```bash
 gh release download latest \
-  --repo hieudoanm/browsers \
-  --pattern "browserverless-*"
-chmod +x browserverless-*
+  --repo hieudoanm/browserverless \
+  --pattern "cli-browserverless-*"
+chmod +x cli-browserverless-*
 ```
 
 Prebuilt binaries are currently published for `linux-x86_64` and
@@ -28,17 +30,18 @@ Or via a container image — two Dockerfiles ship the prebuilt binary on a
 
 ```bash
 # Root Dockerfile (default port 8080)
-docker build -t browserverless-server .
-docker run -p 8080:8080 browserverless-server
+docker build -t browserverless .
+docker run -p 8080:8080 browserverless
 
 # docker/Dockerfile (default port 10000, correct HOME/XDG dirs for headless)
 cd docker
-docker build -t browserverless-server .
-docker run -p 10000:10000 browserverless-server
+docker build -t browserverless .
+docker run -p 10000:10000 browserverless
 ```
 
 Both images serve `GET /api/v1/health` (also used as the `HEALTHCHECK`). See
-[Packaging & releases](/docs/project/packaging/) for the full runtime library set.
+[Packaging & releases](/docs/project/packaging/) for the full runtime library
+set.
 
 ## Build from source
 
@@ -57,7 +60,7 @@ sudo apt-get install -y --no-install-recommends \
 Then:
 
 ```bash
-cargo build --release -p browsers-cli
+cargo build --release -p browserverless-cli
 # binary at target/release/browserverless
 ```
 
