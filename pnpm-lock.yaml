@@ -183,7 +183,7 @@ settings:
 
 overrides:
   '@eslint/config-array>minimatch': 11.0.28
-  '@typescript-eslint/typescript-estree>minimatch': 11.0.28
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.30
   eslint>minimatch: 11.0.30
   postcss-selector-parser: 7.2.1
 
@@ -5039,7 +5039,7 @@ snapshots:
       '@typescript-eslint/types': 8.78.0
       '@typescript-eslint/visitor-keys': 8.78.0
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.28
+      minimatch: 11.0.30
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
