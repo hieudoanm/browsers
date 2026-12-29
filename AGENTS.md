@@ -1,19 +1,20 @@
 # AGENTS.md — browserverless
 
-Serverless browser application powered by Servo — one Rust codebase, one browser
-engine, two execution modes: headed and headless. This file is the agent entry
-point; the full design guide lives in `docs/` (see the index at the bottom).
+Serverless browser application powered by Servo — one production Rust codebase,
+one production browser engine, two execution modes: headed and headless. This
+file is the agent entry point; the full design guide lives in `docs/` (see the
+index at the bottom).
 
 ## Layout
 
-- `crates/browserverless` — the single Rust crate: `src/core.rs` is the Servo
-  embedding boundary (`BrowserConfig`, `BrowserContext`, `Page`),
+- `crates/browserverless` — the production Rust crate: `src/core.rs` is the
+  Servo embedding boundary (`BrowserConfig`, `BrowserContext`, `Page`),
   `src/headless.rs` is the offscreen rendering wrapper, and the binary/library
   modules provide the headed shell (winit), HTTP server (`serve`), and MCP
   server (`mcp`).
-- `crates/browserverless/prototype/` — inert archived sources from the abandoned
-  pure-Rust engine prototype; these sources are not compiled and are not
-  workspace crates.
+- `crates/browserverless-prototype/` — isolated educational toy rendering
+  pipeline rebuilt from Matt Brubeck's `robinson` series; never used by the
+  production browser.
 - `packages/landing` — Next.js static site + docs → GitHub Pages.
 - `docs/` — the full design guide, split by topic (index below).
 - `Makefile` — `build`/`test`/`clippy`/`screenshot`/`gui`/`bench` targets.

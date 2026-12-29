@@ -1,8 +1,8 @@
 # 04 — Architecture
 
-Browserverless uses one Rust crate, `crates/browserverless`, with internal
-modules separating the browser boundary, rendering modes, and network/agent
-interfaces.
+Browserverless uses one production Rust crate, `crates/browserverless`, with
+internal modules separating the browser boundary, rendering modes, and
+network/agent interfaces.
 
 - **`src/core.rs`** — domain model (`BrowserConfig`, `BrowserContext`, `Page`)
   and the single Servo embedding boundary.
@@ -31,9 +31,9 @@ interfaces.
 | `mcp`      | Model Context Protocol server                       |
 | `main`     | clap CLI and subcommand dispatch                    |
 
-The previous experimental pure-Rust engine prototype is archived under
-`crates/browserverless/prototype/`. It is not compiled, is not a workspace
-crate, and is not part of the Servo-based runtime path.
+A separate compiled educational crate, `crates/browserverless-prototype`,
+implements the toy pipeline from Matt Brubeck's `robinson` series. It is
+intentionally isolated and must not be used for production rendering.
 
 ## Key boundaries
 

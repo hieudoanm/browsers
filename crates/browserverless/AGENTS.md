@@ -24,8 +24,6 @@ library modules.
   trait + `ServeRenderer` holding `Mutex<Option<HeadlessBrowser>>`), `http.rs`.
 - `tests/` — `serve_api.rs`, `mcp.rs`, `mcp_render.rs`, `headless_rendering.rs`;
   `tests/fixtures/` — HTML pages for manual runs.
-- `prototype/` — archived pure-Rust engine prototype sources. They are inert,
-  uncompiled, and must not be reintroduced into the production runtime.
 
 ## Commands
 

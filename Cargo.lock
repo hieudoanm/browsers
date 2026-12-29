@@ -593,6 +593,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "browserverless-prototype"
+version = "0.0.1"
+dependencies = [
+ "image",
+]
+
+[[package]]
 name = "bs58"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

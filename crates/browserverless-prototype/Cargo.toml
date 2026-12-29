@@ -1,0 +1,8 @@
+[package]
+name = "browserverless-prototype"
+version = "0.0.1"
+edition = "2021"
+description = "Toy browser engine prototype based on Matt Brubeck's robinson series"
+
+[dependencies]
+image = { workspace = true }

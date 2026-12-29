@@ -22,13 +22,14 @@ embedder shell.
 
 ## Workspace
 
-| Crate                   | Responsibility                                                            |
-| ----------------------- | ------------------------------------------------------------------------- |
-| `crates/browserverless` | Servo integration, headless rendering, clap CLI, HTTP API, and MCP server |
+| Crate                             | Responsibility                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| `crates/browserverless`           | Servo integration, headless rendering, clap CLI, HTTP API, and MCP server      |
+| `crates/browserverless-prototype` | Isolated educational toy rendering pipeline based on Matt Brubeck's `robinson` |
 
-The package and binary are both named `browserverless`. Archived pure-Rust
-engine prototype sources live inertly under `crates/browserverless/prototype/`;
-they are not compiled and are not workspace crates.
+The production package and binary are both named `browserverless`. The separate
+`browserverless-prototype` crate is educational only and is never used for
+production rendering.
 
 `packages/landing` is the Next.js static site (marketing page + docs) deployed
 to GitHub Pages; `packages/extensions/browsers` is the companion

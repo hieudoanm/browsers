@@ -19,8 +19,6 @@ modules used by that binary.
   `protocol.rs`, `transport.rs`, `tools.rs`, `handlers.rs`, `http.rs`.
 - `tests/` — integration tests plus `fixtures/` HTML pages used by
   `make screenshot`/`make gui`.
-- `prototype/` — inert archived sources from the abandoned pure-Rust engine
-  prototype. These files are not compiled and are not part of the Servo runtime.
 
 ## Commands
 

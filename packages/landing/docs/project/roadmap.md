@@ -44,11 +44,9 @@ cargo run -p browserverless -- screenshot \
    `new_page()` in a process renders the first page's content; needs a
    Servo-internals trace before tabs/pools.
 
-## The archived experimental engine prototype
+## The educational toy engine prototype
 
-`crates/browserverless/prototype/` preserves a from-scratch
-HTML/CSS/layout/paint prototype explored before the project committed to
-embedding Servo. The sources are kept only for reference. They are inert, not
-compiled, and not workspace crates; several dependencies were never wired and
-the GUI prototype depended on a planned browser crate that does not exist. Do
-not reintroduce them as a second production engine.
+`crates/browserverless-prototype/` contains a small educational implementation
+of Matt Brubeck's `robinson` browser-engine series. It is compiled and tested as
+reference material, but it is intentionally isolated from the production browser
+and must never be used as a second production engine.

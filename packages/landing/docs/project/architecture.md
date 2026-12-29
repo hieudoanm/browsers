@@ -8,10 +8,10 @@ order: 6
 
 # Architecture
 
-This is a **Servo-embedding** project. The custom HTML/CSS/layout/renderer
-sources from an earlier prototype are archived inertly under
-`crates/browserverless/prototype/`; they are **not compiled** and are not Cargo
-workspace crates.
+This is a **Servo-embedding** project. The production browser never rolls its
+own HTML/CSS/JS engine. A separate educational crate,
+`crates/browserverless-prototype`, implements Matt Brubeck's toy `robinson`
+rendering pipeline for reference and is not used by the production browser.
 
 ## Mission
 
@@ -31,17 +31,20 @@ embedder shell.
 
 ```text
 .
-├── Cargo.toml                        # workspace: browserverless only
+├── Cargo.toml                        # Cargo workspace
 ├── crates/
-│   └── browserverless/               # single Rust crate; package + bin "browserverless"
-│       ├── src/core.rs               # Servo integration boundary
-│       ├── src/headless.rs           # offscreen rendering / screenshots
-│       ├── src/main.rs               # clap CLI
-│       ├── src/serve.rs              # HTTP API
-│       ├── src/mcp/                  # MCP server
-│       ├── tests/fixtures/rendering/mvp.html
-│       │                             # golden-geometry acceptance fixture
-│       └── prototype/                # archived experimental engine sources (inert)
+│   ├── browserverless/               # production crate; package + bin "browserverless"
+│   │   ├── src/core.rs               # Servo integration boundary
+│   │   ├── src/headless.rs           # offscreen rendering / screenshots
+│   │   ├── src/main.rs               # clap CLI
+│   │   ├── src/serve.rs              # HTTP API
+│   │   ├── src/mcp/                  # MCP server
+│   │   └── tests/fixtures/rendering/mvp.html
+│   │                                 # golden-geometry acceptance fixture
+│   └── browserverless-prototype/     # isolated educational toy engine
+│       ├── src/
+│       ├── tests/
+│       └── examples/
 ├── packages/landing/                 # this documentation site (Next.js static export)
 ├── assets/branding/                  # canonical logo.svg / og.svg + generated PNGs
 └── docker/                           # alternate Dockerfile (port 10000)

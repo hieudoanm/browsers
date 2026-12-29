@@ -36,13 +36,14 @@ JavaScript) and this project is a thin embedder shell around it.
 
 ## Workspace
 
-| Crate                   | Responsibility                                                                |
-| ----------------------- | ----------------------------------------------------------------------------- |
-| `crates/browserverless` | Servo integration, offscreen rendering, clap CLI, HTTP server, and MCP server |
+| Crate                             | Responsibility                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| `crates/browserverless`           | Servo integration, offscreen rendering, clap CLI, HTTP server, and MCP server  |
+| `crates/browserverless-prototype` | Isolated educational toy rendering pipeline based on Matt Brubeck's `robinson` |
 
-The package and binary are both named `browserverless`. The abandoned pure-Rust
-engine prototype is archived inertly under `crates/browserverless/prototype/`;
-it is not compiled — see the [roadmap](/docs/project/roadmap/).
+The production package and binary are both named `browserverless`. The prototype
+crate is educational only and never participates in production rendering — see
+the [roadmap](/docs/project/roadmap/).
 
 ## Documentation map
 

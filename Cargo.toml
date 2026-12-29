@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/browserverless"]
+members = ["crates/browserverless", "crates/browserverless-prototype"]
 
 [workspace.dependencies]
 servo = "=0.9.0"

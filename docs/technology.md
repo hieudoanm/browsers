@@ -48,7 +48,8 @@ explicitly approved; they must never become runtime dependencies of the browser.
 
 # 6. Repository Architecture
 
-Use one production Rust crate with explicit internal modules:
+Use one production Rust crate with explicit internal modules, plus the isolated
+educational prototype crate:
 
 ```text
 .
@@ -58,26 +59,30 @@ Use one production Rust crate with explicit internal modules:
 ├── README.md
 │
 ├── crates/
-│   └── browserverless/
+│   ├── browserverless/
+│   │   ├── src/
+│   │   │   ├── core.rs
+│   │   │   ├── headless.rs
+│   │   │   ├── headed.rs
+│   │   │   ├── serve.rs
+│   │   │   ├── mcp/
+│   │   │   ├── lib.rs
+│   │   │   └── main.rs
+│   │   └── tests/
+│   │       └── fixtures/
+│   └── browserverless-prototype/
 │       ├── src/
-│       │   ├── core.rs
-│       │   ├── headless.rs
-│       │   ├── headed.rs
-│       │   ├── serve.rs
-│       │   ├── mcp/
-│       │   ├── lib.rs
-│       │   └── main.rs
 │       ├── tests/
-│       │   └── fixtures/
-│       └── prototype/
+│       └── examples/
 │
 └── docs/
 ```
 
 Do NOT create a crate for every small concept. The production Servo embedder is
 intentionally consolidated in `crates/browserverless`; use modules for internal
-ownership boundaries. `prototype/` contains archived source from an abandoned
-engine experiment and is not compiled.
+ownership boundaries. `crates/browserverless-prototype` is the sole deliberate
+exception: it is a self-contained educational implementation of Matt Brubeck's
+toy browser-engine series, with no coupling to production code.
 
 Split functionality into another crate only when it has:
 
