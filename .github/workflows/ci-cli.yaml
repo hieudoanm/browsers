@@ -125,7 +125,7 @@ jobs:
           install: 'rust'
 
       - name: Build release binary
-        run: cargo build --release -p browserverless-cli
+        run: cargo build --release -p browserverless
 
       - name: Rename binary for release
         shell: bash

@@ -52,7 +52,7 @@ fi
 cd "$TMP_DIR"
 git clone --depth 1 "https://github.com/${REPO}.git" browserverless
 cd browserverless
-cargo build --release -p browserverless-cli
+cargo build --release -p browserverless
 mkdir -p "$INSTALL_DIR"
 install -m 0755 target/release/browserverless "$INSTALL_DIR/browserverless"
 echo "browserverless installed to ${INSTALL_DIR}/browserverless"

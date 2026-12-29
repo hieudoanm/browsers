@@ -60,7 +60,7 @@ sudo apt-get install -y --no-install-recommends \
 Then:
 
 ```bash
-cargo build --release -p browserverless-cli
+cargo build --release -p browserverless
 # binary at target/release/browserverless
 ```
 

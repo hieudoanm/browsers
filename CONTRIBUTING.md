@@ -14,35 +14,35 @@ Prerequisites:
   rustfmt/clippy). The project has been built on macOS arm64.
 - Platform graphics stack required by Servo (surfman backend, etc.). macOS works
   out of the box; Linux needs the package list in CI
-  (`.github/workflows/ci.yaml`) or the landing
+  (`.github/workflows/ci-cli.yaml`) or the landing
   [getting-started](https://hieudoanm.github.io/browserverless/docs/guide/getting-started/)
   docs. Headed mode additionally needs a windowing session.
 
 ## Build
 
 ```bash
-cargo build                        # workspace debug build (3 member crates)
-cargo build -p browserverless-cli        # the binary package
+cargo build                        # workspace debug build (single crate)
+cargo build -p browserverless        # the binary package
 cargo build --release
 ```
 
 `browserverless` is the bin **name**; the compile **package** is
-`browserverless-cli`.
+`browserverless`.
 
 ## Commands
 
-| Command                                                           | Purpose                               |
-| ----------------------------------------------------------------- | ------------------------------------- |
-| `cargo build`                                                     | Workspace debug build                 |
-| `cargo build --release`                                           | Release build                         |
-| `cargo run -p browserverless-cli -- screenshot <url> [opts]`      | Headless screenshot of a URL          |
-| `cargo run -p browserverless-cli -- scrape <url> [-o page.html]`  | Dump the full HTML of a URL           |
-| `cargo run -p browserverless-cli -- headless <url> [--timeout N]` | Headless load-and-exit                |
-| `cargo run -p browserverless-cli -- memory <url> [--observe N]`   | Measure peak RSS + duration           |
-| `cargo run -p browserverless-cli -- serve --bind 127.0.0.1:8080`  | Serve the HTTP rendering API          |
-| `cargo run -p browserverless-cli -- mcp serve`                    | Serve MCP tools over stdio            |
-| `cargo run -p browserverless-cli -- open`                         | Headed window (hardcoded example.com) |
-| `RUST_LOG=debug cargo run ...`                                    | Verbose Servo/embedder logs           |
+| Command                                                       | Purpose                               |
+| ------------------------------------------------------------- | ------------------------------------- |
+| `cargo build`                                                 | Workspace debug build                 |
+| `cargo build --release`                                       | Release build                         |
+| `cargo run -p browserverless -- screenshot <url> [opts]`      | Headless screenshot of a URL          |
+| `cargo run -p browserverless -- scrape <url> [-o page.html]`  | Dump the full HTML of a URL           |
+| `cargo run -p browserverless -- headless <url> [--timeout N]` | Headless load-and-exit                |
+| `cargo run -p browserverless -- memory <url> [--observe N]`   | Measure peak RSS + duration           |
+| `cargo run -p browserverless -- serve --bind 127.0.0.1:8080`  | Serve the HTTP rendering API          |
+| `cargo run -p browserverless -- mcp serve`                    | Serve MCP tools over stdio            |
+| `cargo run -p browserverless -- open`                         | Headed window (hardcoded example.com) |
+| `RUST_LOG=debug cargo run ...`                                | Verbose Servo/embedder logs           |
 
 CLI screenshot flags: `--output` (default `screenshot.png`), `--width` (1280),
 `--height` (720), `--timeout` (30 000 ms, pass to `load_timeout_ms`). The URL is
@@ -60,7 +60,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-CI runs the same gates via `.github/workflows/ci.yaml` (see the
+CI runs the same gates via `.github/workflows/ci-cli.yaml` (see the
 [packaging docs](https://hieudoanm.github.io/browserverless/docs/project/packaging/)).
 
 ## Landing page
@@ -84,8 +84,8 @@ Follow the repo-wide conventions in `AGENTS.md`. In short for Rust:
 
 Servo-specific rules (`AGENTS.md` §44): inspect the exact Servo version in
 `Cargo.lock`, prefer the public embedding API, isolate unavoidable Servo
-internals at the single boundary (`crates/browserverless-core/src/lib.rs`),
-document every workaround in the
+internals at the single boundary (`crates/browserverless/src/core.rs`), document
+every workaround in the
 [architecture docs](https://hieudoanm.github.io/browserverless/docs/project/architecture/)
 §Servo Integration Notes, and add a regression test.
 
@@ -95,28 +95,24 @@ document every workaround in the
 - **The headless rendering test is a single test.** Servo's `opts`/`prefs` are
   process-global; a second `HeadlessBrowser::new` in the same process panics
   (`Already initialized`). Run the full pipeline with
-  `cargo test -p browserverless-headless`.
+  `cargo test -p browserverless --test headless_rendering`.
 - **The serve test is likewise a single test.**
-  `crates/browserverless-cli/tests/serve_api.rs` exercises
+  `crates/browserverless/tests/serve_api.rs` exercises
   health/version/scrape/screenshot/scheme-blocking/400/404/405 in one process.
 - Screenshot correctness is asserted against
-  `crates/browserverless-cli/tests/fixtures/rendering/mvp.html` (golden
-  geometry) and real rendered pixels — not empty/blank images.
+  `crates/browserverless/tests/fixtures/rendering/mvp.html` (golden geometry)
+  and real rendered pixels — not empty/blank images.
 
-## Stale crate directories (dead code)
+## Archived engine prototype
 
-`crates/browserverless-css`, `crates/browserverless-dom`,
-`crates/browserverless-gui`, `crates/browserverless-html`,
-`crates/browserverless-layout`, `crates/browserverless-network`,
-`crates/browserverless-paint`, `crates/browserverless-renderer`,
-`crates/browserverless-style` are leftovers from a prototyping phase where the
-project had its own small engine. They are **not** workspace members (see root
-`Cargo.toml`) and do not compile in the current build. They are safe to delete,
-but do not reintroduce them — see `AGENTS.md` §0–§58 (Servo-only; never
-implement a second engine). `crates/browserverless-cli/tests/fixtures/css/*` and
-`crates/browserverless-cli/tests/fixtures/html/*` are fixtures for that
-prototype; `crates/browserverless-cli/tests/fixtures/rendering/mvp.html` is
-current and used for the MVP acceptance test.
+`crates/browserverless/prototype/` preserves source from a prototyping phase
+where the project had its own small engine. Those files are inert, are **not**
+workspace crates, and do not compile in the current build. Do not reintroduce
+them — see `AGENTS.md` §0–§58 (Servo-only; never implement a second engine).
+`crates/browserverless/tests/fixtures/css/*` and
+`crates/browserverless/tests/fixtures/html/*` are fixtures for that prototype;
+`crates/browserverless/tests/fixtures/rendering/mvp.html` is current and used
+for the MVP acceptance test.
 
 ## Troubleshooting
 
@@ -171,7 +167,7 @@ Per `AGENTS.md` §2/§41:
 1. Change the pin in `Cargo.toml` / update `Cargo.lock`.
 2. `cargo build --workspace`.
 3. Fix embedding API breakages at the single boundary
-   (`crates/browserverless-core/src/lib.rs`).
+   (`crates/browserverless/src/core.rs`).
 4. `cargo test --workspace`, then real-URL smoke tests (see the
    [architecture docs](https://hieudoanm.github.io/browserverless/docs/project/architecture/)
    §Compatibility).

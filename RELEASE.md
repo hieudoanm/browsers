@@ -21,7 +21,7 @@ as the engine.
 git clone https://github.com/hieudoanm/browserverless
 cd browserverless
 make build          # cargo build --workspace
-cargo build --release -p browserverless-cli   # binary: target/release/browserverless
+cargo build --release -p browserverless   # binary: target/release/browserverless
 ```
 
 ## Quick start
@@ -34,14 +34,11 @@ browserverless serve --bind 0.0.0.0:8080                # render API
 
 ## Repository layout
 
-- `crates/browserverless-core` — Servo embedding boundary (`BrowserConfig`,
-  `BrowserContext`, `Page`, `PageDelegate`)
-- `crates/browserverless-headless` — offscreen rendering wrapper
-  (`HeadlessBrowser`, `ScrapeResult`, `ScreenshotResult`)
-- `crates/browserverless-cli` — `browserverless` binary: headed shell (winit),
-  HTTP server (`serve`), MCP server (`mcp`)
-- `crates/browserverless-{css,dom,gui,html,layout,network,paint,renderer,style}`
-  — pure-Rust engine prototype (not workspace members)
+- `crates/browserverless` — single Rust crate containing the Servo embedding
+  boundary, offscreen renderer, `browserverless` binary, headed shell (winit),
+  HTTP server (`serve`), and MCP server (`mcp`)
+- `crates/browserverless/prototype/` — archived pure-Rust engine prototype
+  sources (inert and not compiled)
 - `packages/landing` — Next.js static site + docs → GitHub Pages
 - `docs/` — full design guide (vision, product, technology, modes, features,
   testing, operations, development, phases, platform, agent workflow)

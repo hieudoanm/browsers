@@ -35,13 +35,13 @@ check: test clippy fmt-check
 
 # Run CLI against a fixture page (headless screenshot)
 screenshot:
-	cargo run -p browserverless-cli -- screenshot \
-		"file://$(CURDIR)/crates/browserverless-cli/tests/fixtures/rendering/mvp.html" \
+	cargo run -p browserverless -- screenshot \
+		"file://$(CURDIR)/crates/browserverless/tests/fixtures/rendering/mvp.html" \
 		--output /tmp/screenshot.png
 
 # Open a headed window (loads https://example.com)
 gui:
-	cargo run -p browserverless-cli -- open
+	cargo run -p browserverless -- open
 
 # Build release binaries
 release:
@@ -55,19 +55,19 @@ bench:
 update:
 	cargo update
 
-# Per-crate test targets (workspace members)
+# Focused Rust test targets
 test-core:
-	cargo test -p browserverless-core
+	cargo test -p browserverless core::
 
 test-headless:
-	cargo test -p browserverless-headless
+	cargo test -p browserverless --test headless_rendering
 
 test-cli:
-	cargo test -p browserverless-cli
+	cargo test -p browserverless
 
 # Run integration tests only
 test-integration:
-	cargo test -p browserverless-cli --test '*'
+	cargo test -p browserverless --test '*'
 
 # Help
 help:
@@ -87,8 +87,8 @@ help:
 	@echo "  release      - Build release binaries"
 	@echo "  bench        - Run benchmarks"
 	@echo "  update       - Update dependencies"
-	@echo "  test-core    - Test browserverless-core"
-	@echo "  test-headless - Test browserverless-headless"
-	@echo "  test-cli     - Test browserverless-cli"
+	@echo "  test-core    - Test core module"
+	@echo "  test-headless - Test headless rendering"
+	@echo "  test-cli     - Test browserverless"
 	@echo "  test-integration - Run CLI integration tests"
 	@echo "  help         - Show this help"

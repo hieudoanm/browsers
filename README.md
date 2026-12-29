@@ -22,18 +22,13 @@ embedder shell.
 
 ## Workspace
 
-| Crate                            | Responsibility                                                        |
-| -------------------------------- | --------------------------------------------------------------------- |
-| `crates/browserverless-core`     | Servo integration boundary: `BrowserContext`, `Page`, rendering setup |
-| `crates/browserverless-headless` | Offscreen execution: load → wait → screenshot / HTML scrape           |
-| `crates/browserverless-cli`      | clap CLI + `serve` HTTP API + `mcp serve` MCP server                  |
+| Crate                   | Responsibility                                                            |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `crates/browserverless` | Servo integration, headless rendering, clap CLI, HTTP API, and MCP server |
 
-The bin is `browserverless`; the compile package is `browserverless-cli`.
-
-Nine further `browserverless-*` crates (`-css`, `-dom`, `-gui`, `-html`,
-`-layout`, `-network`, `-paint`, `-renderer`, `-style`) are an experimental
-pure-Rust engine prototype — intentionally **not** workspace members; see the
-[roadmap docs](https://hieudoanm.github.io/browserverless/docs/project/roadmap/).
+The package and binary are both named `browserverless`. Archived pure-Rust
+engine prototype sources live inertly under `crates/browserverless/prototype/`;
+they are not compiled and are not workspace crates.
 
 `packages/landing` is the Next.js static site (marketing page + docs) deployed
 to GitHub Pages; `packages/extensions/browsers` is the companion
@@ -54,29 +49,29 @@ pnpm build
 
 ```bash
 # Screenshot a URL (headless)
-cargo run -p browserverless-cli -- screenshot \
+cargo run -p browserverless -- screenshot \
   https://example.com --output /tmp/example.png \
   --width 1280 --height 720 --timeout 60000
 
 # Scrape the full HTML of a URL to a file (headless)
-cargo run -p browserverless-cli -- scrape \
+cargo run -p browserverless -- scrape \
   https://example.com --output /tmp/example.html --timeout 60000
 
 # Headless load-and-exit
-cargo run -p browserverless-cli -- headless https://example.com --timeout 30000
+cargo run -p browserverless -- headless https://example.com --timeout 30000
 
 # Measure peak RSS + duration for a URL (headless)
-cargo run -p browserverless-cli -- memory \
+cargo run -p browserverless -- memory \
   https://example.com --timeout 60000 --observe 8000
 
 # Serve the headless rendering web API on http://127.0.0.1:8080
-cargo run -p browserverless-cli -- serve --bind 127.0.0.1:8080
+cargo run -p browserverless -- serve --bind 127.0.0.1:8080
 
 # Serve the Model Context Protocol on stdio
-cargo run -p browserverless-cli -- mcp serve
+cargo run -p browserverless -- mcp serve
 
 # Headed window (currently loads a hardcoded https://example.com)
-cargo run -p browserverless-cli -- open
+cargo run -p browserverless -- open
 ```
 
 CLI flags:

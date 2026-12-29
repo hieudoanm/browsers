@@ -36,16 +36,13 @@ JavaScript) and this project is a thin embedder shell around it.
 
 ## Workspace
 
-| Crate                     | Responsibility                                              |
-| ------------------------- | ----------------------------------------------------------- |
-| `browserverless-core`     | Servo integration boundary: `BrowserContext`, `Page`        |
-| `browserverless-headless` | Offscreen rendering: load → wait → screenshot / HTML dump   |
-| `browserverless-cli`      | clap CLI, HTTP server, and MCP server; bin `browserverless` |
+| Crate                   | Responsibility                                                                |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `crates/browserverless` | Servo integration, offscreen rendering, clap CLI, HTTP server, and MCP server |
 
-The remaining `browserverless-*` crates under `crates/` (`-css`, `-dom`, `-gui`,
-`-html`, `-layout`, `-network`, `-paint`, `-renderer`, `-style`) are an
-experimental pure-Rust engine kept for research. They are **not** workspace
-members and are not compiled — see the [roadmap](/docs/project/roadmap/).
+The package and binary are both named `browserverless`. The abandoned pure-Rust
+engine prototype is archived inertly under `crates/browserverless/prototype/`;
+it is not compiled — see the [roadmap](/docs/project/roadmap/).
 
 ## Documentation map
 

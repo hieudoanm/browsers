@@ -86,14 +86,16 @@ Both serve `GET /api/v1/health` (also used as the image `HEALTHCHECK`).
 
 ## CI Pipeline
 
-`.github/workflows/ci.yaml` runs the Rust gates plus a release pipeline:
+`.github/workflows/ci-cli.yaml` runs the Rust gates and binary builds;
+`.github/workflows/ci-release.yaml` publishes the rolling release, while
+`.github/workflows/ci-landing.yaml` handles the site:
 
-| Job         | What it does                                                                                                                    |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `cli-check` | `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test` on ubuntu.                           |
-| `cli-build` | `cargo build --release -p browserverless-cli` on ubuntu + macOS (non-PR only); uploads `cli-browserverless-<triple>` artifacts. |
-| `release`   | On `master`: downloads both artifacts and (re)creates the rolling GitHub Release `latest`.                                      |
-| `landing-*` | Typecheck/lint/build the Next.js static export and deploy `packages/landing/out` to GitHub Pages.                               |
+| Job         | What it does                                                                                                                |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `cli-check` | `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test` on ubuntu.                       |
+| `cli-build` | `cargo build --release -p browserverless` on ubuntu + macOS (non-PR only); uploads `cli-browserverless-<triple>` artifacts. |
+| `release`   | On `master`: downloads both artifacts and (re)creates the rolling GitHub Release `latest`.                                  |
+| `landing-*` | Typecheck/lint/build the Next.js static export and deploy `packages/landing/out` to GitHub Pages.                           |
 
 The release job force-deletes and recreates the release/tag on every run, so the
 download URLs above always point at the newest build.

@@ -20,7 +20,7 @@ Use:
 Store fixtures as:
 
 ```text
-crates/browserverless-cli/tests/fixtures/rendering/
+crates/browserverless/tests/fixtures/rendering/
 ├── basic/
 │   ├── page.html
 │   └── expected.png

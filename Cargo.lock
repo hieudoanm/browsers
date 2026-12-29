@@ -572,12 +572,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "browserverless-cli"
+name = "browserverless"
 version = "0.0.1"
 dependencies = [
  "base64 0.23.1",
- "browserverless-core",
- "browserverless-headless",
  "clap",
  "dpi",
  "euclid",
@@ -592,32 +590,6 @@ dependencies = [
  "tracing",
  "url",
  "winit",
-]
-
-[[package]]
-name = "browserverless-core"
-version = "0.0.1"
-dependencies = [
- "dpi",
- "euclid",
- "image",
- "log",
- "servo",
- "thiserror 2.0.27",
- "url",
-]
-
-[[package]]
-name = "browserverless-headless"
-version = "0.0.1"
-dependencies = [
- "browserverless-core",
- "image",
- "libc",
- "log",
- "servo",
- "thiserror 2.0.27",
- "url",
 ]
 
 [[package]]

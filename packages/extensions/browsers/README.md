@@ -51,7 +51,7 @@ pnpm --filter @browserverless/browser package
 Run the local API server separately:
 
 ```bash
-cargo run -p browserverless-cli -- serve --bind 127.0.0.1:8080
+cargo run -p browserverless -- serve --bind 127.0.0.1:8080
 ```
 
 ## Install for development

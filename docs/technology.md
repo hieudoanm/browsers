@@ -48,9 +48,7 @@ explicitly approved; they must never become runtime dependencies of the browser.
 
 # 6. Repository Architecture
 
-Prefer a small workspace.
-
-Start with:
+Use one production Rust crate with explicit internal modules:
 
 ```text
 .
@@ -60,45 +58,40 @@ Start with:
 ├── README.md
 │
 ├── crates/
-│   ├── browser/
-│   ├── shell/
-│   ├── headless/
-│   ├── server/
-│   └── cli/
+│   └── browserverless/
+│       ├── src/
+│       │   ├── core.rs
+│       │   ├── headless.rs
+│       │   ├── headed.rs
+│       │   ├── serve.rs
+│       │   ├── mcp/
+│       │   ├── lib.rs
+│       │   └── main.rs
+│       ├── tests/
+│       │   └── fixtures/
+│       └── prototype/
 │
-├── tests/
-│   ├── fixtures/
-│   ├── rendering/
-│   └── integration/
-│
-├── docs/
-│   ├── architecture.md
-│   ├── compatibility.md
-│   └── development.md
-│
-└── tasks/
-    ├── 000-bootstrap.md
-    ├── 001-servo-embedding.md
-    ├── 002-headed-navigation.md
-    ├── 003-headless-rendering.md
-    └── ...
+└── docs/
 ```
 
-Do NOT create a crate for every small concept.
+Do NOT create a crate for every small concept. The production Servo embedder is
+intentionally consolidated in `crates/browserverless`; use modules for internal
+ownership boundaries. `prototype/` contains archived source from an abandoned
+engine experiment and is not compiled.
 
-Split a crate only when it has:
+Split functionality into another crate only when it has:
 
 - independent ownership,
 - a meaningful public API,
 - separate dependencies,
 - separate tests,
-- or a clear architectural boundary.
+- and a clear architectural boundary that cannot be expressed as a module.
 
 ---
 
 # 7. Recommended Responsibilities
 
-## `browser`
+## `core`
 
 Own application-level browser concepts:
 
@@ -119,7 +112,7 @@ It should NOT know about:
 
 ---
 
-## `shell`
+## `headed`
 
 Own the interactive desktop experience:
 
@@ -127,7 +120,6 @@ Own the interactive desktop experience:
 - input events
 - keyboard shortcuts
 - navigation controls
-- URL/address bar
 - viewport management
 - page display
 
@@ -150,7 +142,7 @@ It should not contain a second browser engine.
 
 ---
 
-## `server`
+## `serve`
 
 Own:
 
@@ -162,11 +154,11 @@ Own:
 - browser context lifecycle
 - resource limits
 
-The server must call `browser`/`headless`.
+The server must call `core`/`headless`.
 
 ---
 
-## `cli`
+## CLI entrypoint
 
 Own:
 
@@ -177,8 +169,6 @@ Own:
 - human-readable errors
 
 The CLI should not contain browser logic.
-
----
 
 # 8. Core Domain Model
 
@@ -221,18 +211,9 @@ Do not create a large abstraction layer that merely renames every Servo method.
 
 Create one clear integration boundary.
 
-For example:
-
-```text
-crates/browserverless-core/src/servo/
-├── mod.rs
-├── browser.rs
-├── webview.rs
-├── delegate.rs
-├── events.rs
-├── rendering.rs
-└── input.rs
-```
+The current boundary is `crates/browserverless/src/core.rs`. If it grows too
+large, it may be split into a `core/` module directory, but it must remain one
+boundary inside the single production crate.
 
 The rest of the application should depend primarily on project-level types.
 

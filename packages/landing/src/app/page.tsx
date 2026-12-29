@@ -206,7 +206,7 @@ const HomePage: NextPage = () => (
         <p className="text-base-content/60 mt-6 text-center text-sm">
           Or build from source:{' '}
           <code className="bg-base-300 rounded px-1.5 py-0.5 font-mono text-xs">
-            cargo build --release -p browserverless-cli
+            cargo build --release -p browserverless
           </code>{' '}
           — see the{' '}
           <a

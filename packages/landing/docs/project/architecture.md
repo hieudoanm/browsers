@@ -9,11 +9,9 @@ order: 6
 # Architecture
 
 This is a **Servo-embedding** project. The custom HTML/CSS/layout/renderer
-crates from an earlier prototype (`browserverless-css`, `browserverless-dom`,
-`browserverless-gui`, `browserverless-html`, `browserverless-layout`,
-`browserverless-network`, `browserverless-paint`, `browserverless-renderer`,
-`browserverless-style`) are **not compiled** — they are not members of the Cargo
-workspace.
+sources from an earlier prototype are archived inertly under
+`crates/browserverless/prototype/`; they are **not compiled** and are not Cargo
+workspace crates.
 
 ## Mission
 
@@ -33,37 +31,39 @@ embedder shell.
 
 ```text
 .
-├── Cargo.toml                     # workspace: browserverless-core, browserverless-headless, browserverless-cli
+├── Cargo.toml                        # workspace: browserverless only
 ├── crates/
-│   ├── browserverless-core/             # Servo integration boundary (library)
-│   ├── browserverless-headless/         # offscreen rendering / screenshots (library)
-│   ├── browserverless-cli/              # clap CLI + serve + mcp; bin "browserverless"
-│   └── browserverless-{css,dom,gui,html,layout,network,paint,renderer,style}/
-│                                 # experimental engine prototype (not workspace members)
-├── crates/browserverless-cli/tests/fixtures/rendering/mvp.html
-│                                 # golden-geometry acceptance fixture
-├── packages/landing/              # this documentation site (Next.js static export)
-├── assets/branding/               # canonical logo.svg / og.svg + generated PNGs
-└── docker/                        # alternate Dockerfile (port 10000)
+│   └── browserverless/               # single Rust crate; package + bin "browserverless"
+│       ├── src/core.rs               # Servo integration boundary
+│       ├── src/headless.rs           # offscreen rendering / screenshots
+│       ├── src/main.rs               # clap CLI
+│       ├── src/serve.rs              # HTTP API
+│       ├── src/mcp/                  # MCP server
+│       ├── tests/fixtures/rendering/mvp.html
+│       │                             # golden-geometry acceptance fixture
+│       └── prototype/                # archived experimental engine sources (inert)
+├── packages/landing/                 # this documentation site (Next.js static export)
+├── assets/branding/                  # canonical logo.svg / og.svg + generated PNGs
+└── docker/                           # alternate Dockerfile (port 10000)
 ```
 
-## Crate Responsibilities
+## Module Responsibilities
 
-| Crate                     | Responsibility                                                                                                                           |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `browserverless-core`     | Owns the Servo boundary: `BrowserContext`, `Page`, `PageDelegate`, rendering setup. Knows nothing about terminals or HTTP.               |
-| `browserverless-headless` | Owns offscreen execution: `HeadlessBrowser`, `HeadlessConfig`, wait-for-load/render, `screenshot_url`. Calls `browserverless-core` only. |
-| `browserverless-cli`      | Owns command parsing (clap), the HTTP server, and the MCP server. Bin name is `browserverless`; compile package is `browserverless-cli`. |
+| Module     | Responsibility                                                                                                             |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `core`     | Owns the Servo boundary: `BrowserContext`, `Page`, `PageDelegate`, rendering setup. Knows nothing about terminals or HTTP. |
+| `headless` | Owns offscreen execution: `HeadlessBrowser`, `HeadlessConfig`, wait-for-load/render, `screenshot_url`. Calls `core` only.  |
+| CLI/server | `main.rs`, `headed.rs`, `serve.rs`, and `mcp/` own command parsing, the headed shell, the HTTP server, and the MCP server. |
 
-Dependency direction is strictly downwards:
-`browserverless-cli → browserverless-headless → browserverless-core → servo`.
+Dependency direction is strictly downwards within the crate:
+`CLI/server → headless → core → servo`.
 
 ## Core Domain Model
 
 ```text
-HeadlessBrowser (browserverless-headless)
-  └── BrowserContext (browserverless-core)      # owns Servo instance + RenderingContext
-        └── Page (browserverless-core)
+HeadlessBrowser (headless module)
+  └── BrowserContext (core module)      # owns Servo instance + RenderingContext
+        └── Page (core module)
               ├── WebView + WebViewDelegate (servo)
               └── PageHandle               # loaded / frames state shared with delegate
 ```
@@ -81,10 +81,10 @@ HeadlessBrowser (browserverless-headless)
 
 ## Headed Mode
 
-`crates/browserverless-cli/src/headed.rs` builds a `WindowRenderingContext` from
-the winit window, creates one `WebView` for a **hardcoded**
-`https://example.com` (the CLI `open` URL argument is accepted but ignored), and
-drives `servo.spin_event_loop()` on winit wake/redraw events. Per-frame:
+`crates/browserverless/src/headed.rs` builds a `WindowRenderingContext` from the
+winit window, creates one `WebView` for a **hardcoded** `https://example.com`
+(the CLI `open` URL argument is accepted but ignored), and drives
+`servo.spin_event_loop()` on winit wake/redraw events. Per-frame:
 `webview.paint()` then `rendering_context.present()`. Scroll and resize are
 forwarded.
 
@@ -117,7 +117,7 @@ Page::save_screenshot(path)             # webview.take_screenshot → RgbaImage 
 
 ### Public API
 
-`crates/browserverless-headless/src/lib.rs`:
+`crates/browserverless/src/headless.rs`:
 
 ```rust
 pub struct HeadlessConfig {
@@ -138,7 +138,7 @@ impl HeadlessBrowser {
 }
 ```
 
-`Page` (from `crates/browserverless-core/src/lib.rs`) adds:
+`Page` (from `crates/browserverless/src/core.rs`) adds:
 
 - `goto(url)`, `wait_for_load(timeout_ms)`, `wait_for_render(timeout_ms)`
 - `screenshot() -> RgbaImage`, `save_screenshot(path)`
@@ -184,7 +184,7 @@ impl HeadlessBrowser {
 ### CLI Example
 
 ```bash
-cargo run -p browserverless-cli -- screenshot \
+cargo run -p browserverless -- screenshot \
   https://en.wikipedia.org/wiki/Philosophy \
   --output /tmp/wiki.png \
   --width 1280 --height 720 \
@@ -205,19 +205,19 @@ ms. The URL must be absolute (`file://`, `http://`, `https://`).
 
 ### Regression Test
 
-`crates/browserverless-headless/tests/headless_rendering.rs` exercises the full
-pipeline in one test: viewport application, surface readback containing the real
+`crates/browserverless/tests/headless_rendering.rs` exercises the full pipeline
+in one test: viewport application, surface readback containing the real
 document, and PNG output on disk. **Servo's opts are process-global, so the
 whole pipeline runs in a single test.** Run with
-`cargo test -p browserverless-headless`.
+`cargo test -p browserverless --test headless_rendering`.
 
 ## Server Mode
 
 Implemented as the `browserverless serve` subcommand
-(`crates/browserverless-cli/src/serve.rs`), exposed through the
-`browserverless_cli::serve` lib module. A thin HTTP layer over
-`browserverless_headless::HeadlessBrowser` — never a custom HTML renderer; Servo
-renders.
+(`crates/browserverless/src/serve.rs`), exposed through the
+`browserverless::serve` library module. A thin HTTP layer over
+`browserverless::headless::HeadlessBrowser` — never a custom HTML renderer;
+Servo renders.
 
 ### Endpoints
 
@@ -284,7 +284,7 @@ localhost/private networks/link-local, domain allowlists.
 ### Run
 
 ```bash
-cargo run -p browserverless-cli -- serve --bind 127.0.0.1:8080 --timeout 60000
+cargo run -p browserverless -- serve --bind 127.0.0.1:8080 --timeout 60000
 curl -X POST 'http://127.0.0.1:8080/api/v1/scrape' \
   -H 'Content-Type: application/json' \
   -d '{"url":"https://example.com/"}'
@@ -295,23 +295,23 @@ curl -X POST 'http://127.0.0.1:8080/api/v1/screenshot' \
 
 ### Tests
 
-`crates/browserverless-cli/tests/serve_api.rs` plus unit tests in `serve.rs`.
-**One caveat:** Servo is process-global, so the test binary contains a
-**single** integration test that exercises
-health/version/scrape/screenshot/scheme- blocking/400/404/405 in one process.
+`crates/browserverless/tests/serve_api.rs` plus unit tests in `serve.rs`. **One
+caveat:** Servo is process-global, so the test binary contains a **single**
+integration test that exercises health/version/scrape/screenshot/scheme-
+blocking/400/404/405 in one process.
 
 ### Out of MVP Scope (hardening)
 
-Separate `server` crate or a richer `browserverless serve` mode, concurrency
-limits, request cancellation, JSON + full render (PNG) endpoints, SSRF hardening
-(private-network blocking, allowlists), graceful shutdown, memory limits.
+A richer `browserverless serve` mode, concurrency limits, request cancellation,
+JSON + full render (PNG) endpoints, SSRF hardening (private-network blocking,
+allowlists), graceful shutdown, memory limits.
 
 ## MCP
 
 Implemented as the `browserverless mcp serve` subcommand
-(`crates/browserverless-cli/src/mcp/`), exposed through the
-`browserverless_cli::mcp` lib module. A thin JSON-RPC layer over
-`browserverless_headless::HeadlessBrowser` — the same real Servo rendering path
+(`crates/browserverless/src/mcp/`), exposed through the `browserverless::mcp`
+library module. A thin JSON-RPC layer over
+`browserverless::headless::HeadlessBrowser` — the same real Servo rendering path
 as Server Mode, never a custom renderer or a stub.
 
 ### Transport
@@ -348,18 +348,18 @@ by one caller. Consequently `Renderer` does **not** require `Send`/`Sync`, and
 the stdio server is single-threaded by design.
 
 A per-call `timeout_ms` therefore cannot be expressed by rebuilding the browser.
-`browserverless-headless` gained `scrape_with_timeout`/
+the `headless` module gained `scrape_with_timeout`/
 `screenshot_bytes_with_timeout` so the cached browser can honour a per-request
 deadline; the existing `scrape` and `screenshot_bytes` delegate to them with the
 configured default.
 
 ### Regression Tests
 
-`crates/browserverless-cli/tests/mcp.rs` drives the server over a stub renderer
-(24 tests: initialize, ping, `tools/list`, `tools/call`, notifications, frame
+`crates/browserverless/tests/mcp.rs` drives the server over a stub renderer (24
+tests: initialize, ping, `tools/list`, `tools/call`, notifications, frame
 errors, single-line output, `isError`, image blocks).
-`crates/browserverless-cli/tests/mcp_render.rs` exercises the real Servo
-renderer against a local fixture and contains a **single** test, for the
+`crates/browserverless/tests/mcp_render.rs` exercises the real Servo renderer
+against a local fixture and contains a **single** test, for the
 one-Servo-per-process reason above: it renders twice in one session, which is
 the regression that previously panicked.
 
@@ -407,16 +407,15 @@ Only the initial `about:blank` page (white — the default
 handling (matching Servo's own `examples/winit_minimal.rs`):
 
 ```rust
-// crates/browserverless-core/src/lib.rs, BrowserContext::new_page
+// crates/browserverless/src/core.rs, BrowserContext::new_page
 let webview: WebView = WebViewBuilder::new(&self.servo, self.rendering_context.clone())
     .url(parsed)                 // <-- initial URL here, not webview.load()
     .build();
 ```
 
-**Regression test:**
-`crates/browserverless-headless/tests/headless_rendering.rs` — asserts the
-surface and the saved PNG contain the page background (red `255,0,0,255`), not
-an empty page.
+**Regression test:** `crates/browserverless/tests/headless_rendering.rs` —
+asserts the surface and the saved PNG contain the page background (red
+`255,0,0,255`), not an empty page.
 
 **Caveat:** `Page::goto` (later navigations) still calls `webview.load()`, but
 pre-spins the event loop so the browsing context is registered before issuing
@@ -489,15 +488,15 @@ These are **verified** rendering results from the current headless pipeline
 
 ### Verified Rendering Targets
 
-| Target                                                                         | Result                                                                                                                                                           |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `crates/browserverless-cli/tests/fixtures/rendering/mvp.html` (golden fixture) | Border bbox `x[50..393] y[50..193]` (344×144 = 300 + 2×20 padding + 2×2 border), interior `rgb(211,211,211)`, white wallpaper. Pixel-exact.                      |
-| `file:///tmp/<red-or-green>.html` (solid-color bodies)                         | Exact background color in surface readback **and** saved PNG.                                                                                                    |
-| `https://example.com/`                                                         | `#eeeeee` background, dark text, 134 distinct sampled colors — real page.                                                                                        |
-| `https://en.wikipedia.org/wiki/Philosophy`                                     | White article bg, `#f8f9fa` sidebar, `(32,33,34)` text, `#3366cc` link blue, ~8199 distinct sampled colors. No TLS/cert errors.                                  |
-| `https://www.instagram.com/p/Db-W3jykdhs/`                                     | Renders the logged-out post page (dark `#54575A` backdrop, white login card, Instagram blue `#4a5df9`, ~3400 distinct colors) via the surface-readback fallback. |
+| Target                                                                     | Result                                                                                                                                                           |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `crates/browserverless/tests/fixtures/rendering/mvp.html` (golden fixture) | Border bbox `x[50..393] y[50..193]` (344×144 = 300 + 2×20 padding + 2×2 border), interior `rgb(211,211,211)`, white wallpaper. Pixel-exact.                      |
+| `file:///tmp/<red-or-green>.html` (solid-color bodies)                     | Exact background color in surface readback **and** saved PNG.                                                                                                    |
+| `https://example.com/`                                                     | `#eeeeee` background, dark text, 134 distinct sampled colors — real page.                                                                                        |
+| `https://en.wikipedia.org/wiki/Philosophy`                                 | White article bg, `#f8f9fa` sidebar, `(32,33,34)` text, `#3366cc` link blue, ~8199 distinct sampled colors. No TLS/cert errors.                                  |
+| `https://www.instagram.com/p/Db-W3jykdhs/`                                 | Renders the logged-out post page (dark `#54575A` backdrop, white login card, Instagram blue `#4a5df9`, ~3400 distinct colors) via the surface-readback fallback. |
 
-Note: `crates/browserverless-cli/tests/fixtures/rendering/mvp.html` requires
+Note: `crates/browserverless/tests/fixtures/rendering/mvp.html` requires
 `body { margin: 0 }` for the golden geometry; an 8px body margin (browser
 default) shifts the box and breaks the pixel checks.
 
@@ -542,9 +541,10 @@ requires feature-flag and license review; it is not enabled.
 
 ### What to Re-Verify After Any Change
 
-1. `cargo test -p browserverless-headless` (the rendering regression test).
+1. `cargo test -p browserverless --test headless_rendering` (the rendering
+   regression test).
 2. The mvp golden geometry:
-   `screenshot file://$(pwd)/crates/browserverless-cli/tests/fixtures/rendering/mvp.html --output /tmp/mvp.png --width 800 --height 600 --timeout 60000`.
+   `screenshot file://$(pwd)/crates/browserverless/tests/fixtures/rendering/mvp.html --output /tmp/mvp.png --width 800 --height 600 --timeout 60000`.
 3. One real URL (e.g. `example.com`) to catch networking/log-noise regressions.
 
 ## Key Invariants
