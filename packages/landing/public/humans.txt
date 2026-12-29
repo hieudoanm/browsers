@@ -10,5 +10,5 @@ Doctype: HTML5
 Software: Next.js 16
 
 /* COMPONENTS */
-browserverless — Servo-powered browser runtime
+browserverless — Servo-powered browser for serverless workloads
 https://github.com/hieudoanm/browserverless

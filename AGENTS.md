@@ -28,7 +28,7 @@ make clippy         # clippy -D warnings
 make check          # test + clippy + fmt-check
 make screenshot     # headless screenshot of a fixture page
 make gui            # headed browser on a fixture page
-cargo build -p browserverless-cli   # binary: target/release/browserverless
+cargo build --release -p browserverless-cli   # binary: target/release/browserverless
 ```
 
 ## Conventions

@@ -22,7 +22,7 @@ const NAV_LINKS = [
 ];
 
 const DESCRIPTION =
-  'A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.';
+  'A Servo-powered browser for serverless workloads — CLI, HTTP server, MCP tools, headless screenshots, and rendered-HTML scraping from one Rust binary.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/browserverless/'),
@@ -67,14 +67,14 @@ const JSON_LD = {
       name: 'browserverless',
       url: 'https://hieudoanm.github.io/browserverless/',
       description:
-        'A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.',
+        'A Servo-powered browser for serverless workloads — CLI, HTTP server, MCP tools, headless screenshots, and rendered-HTML scraping from one Rust binary.',
     },
     {
       '@type': 'SoftwareApplication',
       name: 'browserverless',
       applicationCategory: 'UtilitiesApplication',
       description:
-        'A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.',
+        'A Servo-powered browser for serverless workloads — CLI, HTTP server, MCP tools, headless screenshots, and rendered-HTML scraping from one Rust binary.',
       url: 'https://hieudoanm.github.io/browserverless/',
       codeRepository: 'https://github.com/hieudoanm/browserverless',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -119,7 +119,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
         {children}
         <Footer
           name="browserverless"
-          tagline="Servo-powered browser runtime · GPL-3.0 licensed"
+          tagline="Servo-powered serverless browser · GPL-3.0 licensed"
           githubUrl={GITHUB}
         />
       </body>

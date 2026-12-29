@@ -29,7 +29,7 @@ const FEATURES: Feature[] = [
   {
     icon: PiCamera,
     title: 'Headless screenshots',
-    body: 'Render any URL to a PNG entirely offscreen. No window, no desktop session, no monitor — safe for CI and servers.',
+    body: 'Render any URL to a PNG entirely offscreen. No window, no desktop session, no monitor — safe for serverless workers, CI, and servers.',
   },
   {
     icon: PiFileText,
@@ -147,7 +147,7 @@ const HomePage: NextPage = () => (
   <main>
     <Hero
       title="A browser, without the window."
-      description="browserverless embeds the Servo engine in a single Rust binary — screenshot pages, scrape rendered HTML, serve an HTTP API, or drive it from AI agents over MCP. Headed mode included when you need to look."
+      description="browserverless embeds the Servo engine in a single Rust binary for serverless workers, CI jobs, and AI agents — screenshot pages, scrape rendered HTML, serve an HTTP API, or drive it over MCP. Headed mode included when you need to look."
       primary={{ label: 'Get started', href: '#install' }}
       secondary={{ label: 'Read the docs', href: '/docs' }}
       stats={[
@@ -160,7 +160,7 @@ const HomePage: NextPage = () => (
 
     <Features
       title="Features"
-      description="A thin, honest embedder around a real browser engine — no Chromium fork, no Electron, no cloud calls."
+      description="A thin, honest embedder around a real browser engine for serverless workloads — no Chromium fork, no Electron, no cloud calls."
       features={FEATURES}
     />
 

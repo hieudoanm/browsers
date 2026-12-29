@@ -22,7 +22,7 @@ through `main`.
 ## Commands
 
 ```bash
-cargo build -p browserverless-cli   # binary: target/release/browserverless
+cargo build --release -p browserverless-cli   # binary: target/release/browserverless
 cargo test -p browserverless-cli
 ```
 

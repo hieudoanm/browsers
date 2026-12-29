@@ -41,7 +41,8 @@ Do not introduce:
 - Playwright as the rendering engine
 - Puppeteer as the rendering engine
 
-Playwright/Puppeteer may be used only for external compatibility experiments if explicitly approved; they must never become runtime dependencies of the browser.
+Playwright/Puppeteer may be used only for external compatibility experiments if
+explicitly approved; they must never become runtime dependencies of the browser.
 
 ---
 
@@ -223,7 +224,7 @@ Create one clear integration boundary.
 For example:
 
 ```text
-crates/browser/src/servo/
+crates/browserverless-core/src/servo/
 ├── mod.rs
 ├── browser.rs
 ├── webview.rs

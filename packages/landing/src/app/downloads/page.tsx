@@ -8,7 +8,7 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download browserverless — the Servo-powered browser runtime CLI — for macOS and Linux.',
+    'Download browserverless — the Servo-powered serverless browser CLI — for macOS and Linux.',
   alternates: { canonical: '/downloads/' },
 };
 

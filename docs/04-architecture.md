@@ -1,50 +1,59 @@
 # 04 — Architecture
 
-- **`crates/browser`** — domain model (Browser, BrowserContext, Page) and the
-  single Servo embedding boundary (`src/servo/` adapter).
-- **`crates/shell`** — headed GUI shell; calls `browser`, owns windowing.
-- **`crates/headless`** — offscreen WebView/rendering-context path → PNG.
-- **`crates/server`** — thin HTTP layer over `headless`; request queue,
-  isolation, timeouts, SSRF URL policy.
-- **`crates/cli`** — `browserverless` command-line and server argument parsing.
-- **Pipeline:** input → `browser` API → Servo WebView → WebRender → surface
+- **`crates/browserverless-core`** — domain model (`BrowserConfig`,
+  `BrowserContext`, `Page`) and the single Servo embedding boundary.
+- **`crates/browserverless-headless`** — offscreen WebView/rendering-context
+  path → PNG screenshot or rendered HTML.
+- **`crates/browserverless-cli`** — `browserverless` command-line entry point,
+  headed shell, HTTP server, and MCP server.
+- **Headed shell** — `crates/browserverless-cli/src/headed.rs`; owns windowing
+  and calls the core browser API.
+- **HTTP server** — `crates/browserverless-cli/src/serve.rs`; a thin layer over
+  headless rendering with request validation, isolation, and timeouts.
+- **Pipeline:** input → core browser API → Servo WebView → WebRender → surface
   (window / framebuffer / HTTP response).
 
 ---
 
 ## Crate map
 
-| Crate                                       | Responsibility                                          |
-| ------------------------------------------- | ------------------------------------------------------- |
-| `browserverless-cli`                        | `browserverless` CLI/server entry points                |
-| `browserverless-core`                       | Shared types/utilities                                  |
-| `browserverless-dom`                        | DOM layer over Servo                                    |
-| `browserverless-html`                       | HTML parsing                                            |
-| `browserverless-css`                        | CSS parsing                                             |
-| `browserverless-style`                      | Style computation                                       |
-| `browserverless-layout`                     | Layout                                                  |
-| `browserverless-paint`                      | Paint/display list                                      |
-| `browserverless-renderer`                   | Rendering orchestration                                 |
-| `browserverless-network`                    | Networking stack                                        |
-| `browserverless-gui`                        | Headed shell windowing/input                            |
-| `browserverless-headless`                   | Offscreen rendering + screenshots                       |
-| `browser`/`shell`/`headless`/`server`/`cli` | Domain crates per AGENTS.md §6 (may map onto the above) |
+| Crate                     | Responsibility                                           |
+| ------------------------- | -------------------------------------------------------- |
+| `browserverless-cli`      | `browserverless` CLI, headed shell, HTTP API, MCP server |
+| `browserverless-core`     | Servo embedding boundary and shared browser types        |
+| `browserverless-headless` | Offscreen rendering, screenshots, and HTML scraping      |
+| `browserverless-css`      | Experimental CSS parser/cascade prototype                |
+| `browserverless-dom`      | Experimental DOM tree prototype                          |
+| `browserverless-html`     | Experimental HTML parser prototype                       |
+| `browserverless-style`    | Experimental style resolution prototype                  |
+| `browserverless-layout`   | Experimental layout prototype                            |
+| `browserverless-paint`    | Experimental paint/display-list prototype                |
+| `browserverless-renderer` | Experimental rendering orchestration prototype           |
+| `browserverless-network`  | Experimental networking stack prototype                  |
+| `browserverless-gui`      | Experimental native windowing prototype                  |
+
+Only `browserverless-cli`, `browserverless-core`, and `browserverless-headless`
+are members of the root Cargo workspace. The remaining crates are a preserved
+pure-Rust engine prototype, are not workspace members, and are not part of the
+Servo-based runtime path.
 
 ## Key boundaries
 
-- **Servo is the only engine.** All web rendering goes through Servo's
-  WebView/embedder APIs — never another engine.
-- **`browser` crate = embedding boundary.** Domain types (Browser,
-  BrowserContext, Page) live there; Servo specifics stay inside `src/servo/`
-  adapters. Shell/headless/server call the `browser` API, never Servo directly.
-- **Three modes, one engine:** headed (window surface), headless (offscreen
-  framebuffer → PNG), server (HTTP → isolated context → framebuffer). They share
-  the same `browser`/`Page` pipeline.
+- **Servo is the only engine.** All production web rendering goes through
+  Servo's WebView/embedder APIs — never another engine.
+- **`browserverless-core` is the embedding boundary.** Domain types
+  (`BrowserConfig`, `BrowserContext`, `Page`) live there; Servo specifics stay
+  inside that crate. CLI, headed, headless, server, and MCP code call the core
+  API, never Servo directly.
+- **Two rendering modes, multiple interfaces:** headed (window surface) and
+  headless (offscreen framebuffer → PNG/HTML), exposed through the CLI, HTTP
+  server, and MCP server. They share the same core `BrowserContext`/`Page`
+  pipeline.
 
 ## Request lifecycle (server mode)
 
 ```
-POST /render → validate URL (SSRF policy) → queue
+POST /api/v1/scrape|screenshot → validate URL (SSRF policy) → queue
   → new BrowserContext + Page → goto(url)
   → wait conditions (load/selector/timeout)
   → render to framebuffer → encode PNG/HTML

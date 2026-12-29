@@ -21,7 +21,7 @@ as the engine.
 git clone https://github.com/hieudoanm/browserverless
 cd browserverless
 make build          # cargo build --workspace
-cargo build -p browserverless-cli   # binary: target/release/browserverless
+cargo build --release -p browserverless-cli   # binary: target/release/browserverless
 ```
 
 ## Quick start

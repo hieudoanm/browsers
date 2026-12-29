@@ -1,6 +1,6 @@
 # browserverless
 
-> A Servo-powered browser runtime as a library, a CLI, and an HTTP server — headless screenshots, scraping, and MCP tools from one Rust binary.
+> A Servo-powered browser for serverless workloads — CLI, HTTP server, MCP tools, headless screenshots, and rendered-HTML scraping from one Rust binary.
 
 - Repository: https://github.com/hieudoanm/browserverless
 - Site: https://hieudoanm.github.io/browserverless/

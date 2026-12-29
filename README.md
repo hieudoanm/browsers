@@ -1,6 +1,6 @@
 # Browserverless
 
-[![CI](https://github.com/hieudoanm/browserverless/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/browserverless/actions/workflows/ci.yaml)
+[![CI](https://github.com/hieudoanm/browserverless/actions/workflows/ci-cli.yaml/badge.svg)](https://github.com/hieudoanm/browserverless/actions/workflows/ci-cli.yaml)
 
 A browser for serverless workloads built on the **Servo** engine, with one Rust
 codebase and two execution modes:
@@ -169,8 +169,9 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-CI runs these gates in `.github/workflows/ci.yaml` (Rust check + release
-binaries, plus the landing build/deploy to GitHub Pages).
+CI runs these gates in `.github/workflows/ci-cli.yaml` and
+`.github/workflows/ci-landing.yaml` (Rust checks plus the landing build/deploy
+to GitHub Pages); releases are built by `.github/workflows/ci-release.yaml`.
 
 ## Docs
 
