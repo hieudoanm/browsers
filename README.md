@@ -35,17 +35,6 @@ production rendering.
 to GitHub Pages; `packages/extensions/browsers` is the companion
 browser-extension scaffold; `assets/` holds the canonical branding SVGs.
 
-## Build
-
-```bash
-cargo build                    # workspace debug build
-cargo build --release
-
-# or via pnpm/turbo (also builds the landing page)
-pnpm install
-pnpm build
-```
-
 ## Run
 
 ```bash

@@ -32,29 +32,6 @@ browserverless screenshot https://example.com -o shot.png
 browserverless serve --bind 0.0.0.0:8080                # render API
 ```
 
-## Repository layout
-
-- `crates/browserverless` — single Rust crate containing the Servo embedding
-  boundary, offscreen renderer, `browserverless` binary, headed shell (winit),
-  HTTP server (`serve`), and MCP server (`mcp`)
-- `crates/browserverless/prototype/` — archived pure-Rust engine prototype
-  sources (inert and not compiled)
-- `packages/landing` — Next.js static site + docs → GitHub Pages
-- `docs/` — full design guide (vision, product, technology, modes, features,
-  testing, operations, development, phases, platform, agent workflow)
-- `Makefile` — `build`/`test`/`clippy`/`screenshot`/`gui`/`bench` targets
-
-## Commands
-
-```bash
-make build          # cargo build --workspace
-make test           # cargo test --workspace
-make clippy         # clippy -D warnings
-make check          # test + clippy + fmt-check
-make screenshot     # headless screenshot of a fixture page
-make gui            # headed browser on a fixture page
-```
-
 ## Documentation
 
 - [README](https://github.com/hieudoanm/browserverless#readme)
@@ -62,7 +39,4 @@ make gui            # headed browser on a fixture page
 
 ## Contributing
 
-- `make check` (test + clippy + fmt-check) before committing
-- Rendering changes need golden/screenshot tests in `docs/testing.md`
-- Exactly one `BrowserContext` per process (Servo is process-global)
-- Server mode is a thin layer over headless mode and must use Servo
+See [CONTRIBUTING.md](CONTRIBUTING.md).
